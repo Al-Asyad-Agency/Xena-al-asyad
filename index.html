@@ -112,14 +112,6 @@
       display: none; align-items: center; justify-content: space-between; gap: 10px;
       flex-wrap: wrap;
     }
-    .verify-box.warn {
-      background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.45);
-    }
-    .badge-verified {
-      background: rgba(245, 185, 66, 0.18); color: var(--gold);
-      border: 1px solid rgba(245, 185, 66, 0.45);
-      padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
-    }
 
     .packages-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px;
@@ -143,15 +135,19 @@
     .pkg-coins { font-size: 1.12rem; font-weight: 800; color: var(--text); margin-top: 4px; }
     .pkg-price { font-size: 0.92rem; color: var(--gold); font-weight: 700; margin-top: 4px; }
 
+    .custom-box {
+      margin-top: 14px; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; display: flex; flex-wrap: wrap;
+      align-items: center; gap: 10px;
+    }
+    .custom-out { color: var(--gold); font-weight: 800; font-size: 0.95rem; }
+    .custom-note { width: 100%; color: var(--muted); font-size: 0.84rem; }
+
     .payment-box {
       background: var(--surface-2); border: 1px solid rgba(245,185,66,0.4);
       border-radius: 14px; padding: 16px;
     }
     .payment-title { font-weight: 800; color: var(--gold); margin-bottom: 6px; }
-    .mc-row {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
-    }
     .security-note {
       margin-top: 12px; background: rgba(56,189,248,0.09);
       border: 1px solid rgba(56,189,248,0.3); border-radius: 12px;
@@ -216,7 +212,7 @@
     <header>
       <div class="brand">
         <h1 id="brandTitle">شحن زينا لايف وكالة الاسياد</h1>
-        <p>شحن فوري ومباشر لكوينزة Xena Live — آيدي الروم: <strong id="headerRoomId">88RR</strong> — الدفع عبر ماستر كارد فقط</p>
+        <p>شحن فوري ومباشر لكوينزة Xena Live — الدفع عبر ماستر كارد فقط</p>
       </div>
       <div class="currency-toggle" role="group" aria-label="تبديل العملة">
         <button class="currency-btn active" data-currency="IQD">IQD د.ع</button>
@@ -232,27 +228,38 @@
             <h2>أدخل معرف الحساب (ID) في Xena Live</h2>
           </div>
           <div class="id-row">
-            <input id="accountIdInput" class="id-input" type="text" inputmode="numeric" placeholder="مثال: 16585077" />
+            <input id="accountIdInput" class="id-input" type="text" inputmode="numeric" placeholder="أدخل آيدي حسابك (أرقام فقط)" />
             <button id="verifyBtn" class="btn btn-cyan" type="button">تحقق</button>
-          </div>
-          <div style="margin-top:10px;font-size:0.9rem;color:var(--muted);">
-            آيدي الروم الرسمي: <strong id="roomIdText" dir="ltr">88RR</strong>
           </div>
           <div id="verifyBox" class="verify-box">
             <div>
               <strong id="verifyTitle"></strong>
               <div id="verifySub" style="font-size:0.86rem;color:var(--muted);"></div>
             </div>
-            <span id="verifyBadge" class="badge-verified" style="display:none;">حساب موثّق</span>
           </div>
         </section>
 
         <section class="step-card">
           <div class="step-head">
             <div class="step-num">2</div>
-            <h2>اختر باقة الكوينزة</h2>
+            <h2>اختر باقة الكوينزة أو أدخل مبلغاً مخصصاً</h2>
           </div>
           <div id="packagesGrid" class="packages-grid"></div>
+          <div class="custom-box">
+            <input
+              type="number"
+              id="customIqd"
+              class="id-input"
+              min="10000"
+              step="1000"
+              placeholder="مبلغ آخر بالدينار (مثال: 25000)"
+              inputmode="numeric"
+            />
+            <span id="customCoinsOut" class="custom-out"></span>
+            <div class="custom-note">
+              محسوب وفق تسعيرة الوكالة المعتمدة (كل 10,000 د.ع = 52K، و190,000 د.ع = 1M).
+            </div>
+          </div>
         </section>
 
         <section class="step-card">
@@ -263,16 +270,11 @@
           <div class="payment-box">
             <div class="payment-title">ماستر كارد (MasterCard) فقط</div>
             <p style="color:var(--muted);font-size:0.92rem;">
-              اسم صاحب البطاقة: <strong id="mcHolderText">منتظر محسن عبدالله</strong>
+              البطاقة: <strong>1304257429</strong> — الاسم: <strong>منتظر محسن عبدالله</strong> — الروم: <strong>88RR</strong>. بعد تأكيد الطلب، أرسل لقطة كاملة واضحة للتحويل عبر واتساب إلى الرقم <strong>07711002233</strong>.
             </p>
-            <div class="mc-row">
-              <div>رقم البطاقة: <strong id="mcNumberText" dir="ltr">1304257429</strong></div>
-              <button id="copyMcBtn" class="btn btn-outline" type="button" style="padding:7px 12px;">نسخ الرقم</button>
-            </div>
-            <div id="copyMcStatus" style="margin-top:6px;font-size:0.84rem;color:var(--cyan);"></div>
           </div>
           <div class="security-note">
-            <strong>تنبيه التحقق من التحويل:</strong> لا يتم إرسال الكوينزة اعتماداً على لقطة شاشة فقط؛ يتم التنفيذ بعد مطابقة وصول المبلغ الفعلي، والتوقيت، ورقم العملية في كشف البطاقة إلى الرقم <strong>07711002233</strong> (الروم: <strong>88RR</strong>).
+            <strong>تنبيه التحقق من التحويل:</strong> يتم تنفيذ الشحن بعد مطابقة وصول المبلغ الفعلي والتوقيت في كشف البطاقة.
           </div>
         </section>
 
@@ -283,7 +285,7 @@
           </div>
           <div class="faq-item open">
             <button class="faq-q" type="button">كيف أتأكد من وصول تحويلي على ماستر كارد؟ <span>+</span></button>
-            <div class="faq-a">تُطابق الإدارة المبلغ الدقيق والتوقيت ورقم المرجع من إشعار البنك أو كشف الحساب الرسمي قبل تنفيذ شحن الكوينزة.</div>
+            <div class="faq-a">تُطابق الإدارة المبلغ والتوقيت مع وصول الرصيد على البطاقة قبل تنفيذ شحن الكوينزة.</div>
           </div>
           <div class="faq-item">
             <button class="faq-q" type="button">هل تتوفر طرق دفع أخرى مثل زين كاش أو الرصيد؟ <span>+</span></button>
@@ -291,7 +293,7 @@
           </div>
           <div class="faq-item">
             <button class="faq-q" type="button">ما الذي يجب إرساله على واتساب بعد إتمام الطلب؟ <span>+</span></button>
-            <div class="faq-a">أرسل الرسالة الجاهزة التي تحتوي على رقم العملية والآيدي وآيدي الروم 88RR، وأرفق صورة واضحة لإيصال التحويل إلى الرقم 07711002233.</div>
+            <div class="faq-a">أرسل الرسالة الجاهزة التي تحتوي على رقم العملية والآيدي، وأرفق لقطة كاملة واضحة للتحويل إلى الرقم 07711002233.</div>
           </div>
         </section>
       </main>
@@ -299,8 +301,8 @@
       <aside class="summary-card">
         <h2 style="font-size:1.1rem;margin-bottom:10px;">ملخص الطلب</h2>
         <div class="summary-row"><span>الوكالة</span><strong id="summaryAgency">شحن زينا لايف وكالة الاسياد</strong></div>
-        <div class="summary-row"><span>آيدي الروم</span><strong id="summaryRoomId" dir="ltr">88RR</strong></div>
         <div class="summary-row"><span>الآيدي</span><strong id="summaryId">غير محدد</strong></div>
+        <div class="summary-row"><span>الروم</span><strong>88RR</strong></div>
         <div class="summary-row"><span>الباقة</span><strong id="summaryPkg">52K كوينزة</strong></div>
         <div class="summary-row"><span>الدفع</span><strong>ماستر كارد</strong></div>
         <div class="summary-row"><span>الإجمالي</span><span id="summaryPrice" class="summary-total">10,000 د.ع</span></div>
@@ -311,7 +313,7 @@
     <footer>
       <div>
         <strong id="footerAgency">شحن زينا لايف وكالة الاسياد</strong>
-        <div style="color:var(--muted);font-size:0.9rem;">آيدي الروم: <strong id="footerRoomId" dir="ltr">88RR</strong> — هاتف الدعم: 07711002233 / +964 771 100 2233</div>
+        <div style="color:var(--muted);font-size:0.9rem;">هاتف الدعم: 07711002233 / +964 771 100 2233</div>
       </div>
       <div class="contact-actions">
         <a class="btn btn-outline" href="tel:+9647711002233">اتصال مباشر</a>
@@ -335,13 +337,11 @@
 
   <script>
     let AGENCY_NAME = "شحن زينا لايف وكالة الاسياد";
-    let AGENCY_ID = "16585077";
-    let ROOM_ID = "88RR";
+    const ROOM_ID = "88RR";
+    const CARD_INFO = "1304257429 - منتظر محسن عبدالله";
     let PHONE_DISPLAY = "07711002233";
     let PHONE_WA = "9647711002233";
     let USD_RATE = 1500;
-    let MC_HOLDER = "منتظر محسن عبدالله";
-    let MC_NUMBER = "1304257429";
 
     const packages = [
       { label: "52K كوينزة", iqd: 10000, badge: "" },
@@ -370,16 +370,30 @@
     let verifiedId = "";
 
     const packagesGrid = document.getElementById("packagesGrid");
+    const customIqdInput = document.getElementById("customIqd");
+    const customCoinsOut = document.getElementById("customCoinsOut");
     const summaryId = document.getElementById("summaryId");
-    const summaryRoomId = document.getElementById("summaryRoomId");
     const summaryPkg = document.getElementById("summaryPkg");
     const summaryPrice = document.getElementById("summaryPrice");
 
-    function applyRoomId() {
-      document.getElementById("headerRoomId").textContent = ROOM_ID;
-      document.getElementById("roomIdText").textContent = ROOM_ID;
-      document.getElementById("footerRoomId").textContent = ROOM_ID;
-      summaryRoomId.textContent = ROOM_ID;
+    function calcCustomCoins(iqd) {
+      const amount = Number(iqd);
+      if (!Number.isFinite(amount) || amount < 10000) return "";
+      if (amount === 190000) return "1M كوينزة";
+      return Math.round((amount / 10000) * 52) + "K كوينزة";
+    }
+
+    function getActiveSelection() {
+      const customAmount = Number(customIqdInput && customIqdInput.value);
+      if (customAmount >= 10000) {
+        const coins = calcCustomCoins(customAmount);
+        return {
+          label: `مخصص (${coins})`,
+          iqd: customAmount,
+          isCustom: true
+        };
+      }
+      return packages[selectedIndex] || { label: "52K كوينزة", iqd: 10000, isCustom: false };
     }
 
     function formatPrice(iqd) {
@@ -390,16 +404,21 @@
     }
 
     function renderPackages() {
+      const customActive = Number(customIqdInput && customIqdInput.value) >= 10000;
       packagesGrid.innerHTML = "";
       packages.forEach((pkg, idx) => {
         const card = document.createElement("div");
-        card.className = "pkg-card" + (idx === selectedIndex ? " active" : "");
+        card.className = "pkg-card" + (!customActive && idx === selectedIndex ? " active" : "");
         card.innerHTML = `
           ${pkg.badge ? `<span class="pkg-badge">${pkg.badge}</span>` : ""}
           <div class="pkg-coins">${pkg.label}</div>
           <div class="pkg-price">${formatPrice(pkg.iqd)}</div>
         `;
         card.addEventListener("click", () => {
+          if (customIqdInput) {
+            customIqdInput.value = "";
+            customCoinsOut.textContent = "";
+          }
           selectedIndex = idx;
           renderPackages();
           updateSummary();
@@ -409,12 +428,18 @@
     }
 
     function updateSummary() {
-      const pkg = packages[selectedIndex] || { label: "52K كوينزة", iqd: 10000 };
+      const active = getActiveSelection();
       summaryId.textContent = verifiedId || document.getElementById("accountIdInput").value.trim() || "غير محدد";
-      summaryRoomId.textContent = ROOM_ID;
-      summaryPkg.textContent = pkg.label;
-      summaryPrice.textContent = formatPrice(pkg.iqd);
+      summaryPkg.textContent = active.label;
+      summaryPrice.textContent = formatPrice(active.iqd);
     }
+
+    customIqdInput.addEventListener("input", () => {
+      const coins = calcCustomCoins(customIqdInput.value);
+      customCoinsOut.textContent = coins ? `المقابل: ${coins}` : "";
+      renderPackages();
+      updateSummary();
+    });
 
     document.querySelectorAll(".currency-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -431,37 +456,17 @@
       const box = document.getElementById("verifyBox");
       const title = document.getElementById("verifyTitle");
       const sub = document.getElementById("verifySub");
-      const badge = document.getElementById("verifyBadge");
 
-      if (!val) {
-        alert("يرجى إدخال رقم الآيدي أولاً.");
+      if (!/^\d{6,12}$/.test(val)) {
+        alert("أدخل آيدي حسابك بالأرقام فقط (من 6 إلى 12 رقماً).");
         return;
       }
 
       verifiedId = val;
       box.style.display = "flex";
-
-      if (val === AGENCY_ID) {
-        box.classList.remove("warn");
-        title.textContent = "وكالة الأسياد";
-        sub.textContent = "تم التعرف على آيدي الوكالة الموثق (" + val + ") — الروم: " + ROOM_ID + ".";
-        badge.style.display = "inline-block";
-      } else {
-        box.classList.add("warn");
-        title.textContent = "تنبيه: الآيدي (" + val + ") لا يطابق وكالة الأسياد";
-        sub.textContent = "الآيدي الموثق هو " + AGENCY_ID + " (الروم: " + ROOM_ID + ") — تأكد من الرقم قبل التحويل.";
-        badge.style.display = "none";
-      }
+      title.textContent = "تم تسجيل الآيدي (" + val + ")";
+      sub.textContent = "تأكد من مطابقة هذا الرقم لحسابك قبل التحويل — الروم: " + ROOM_ID;
       updateSummary();
-    });
-
-    document.getElementById("copyMcBtn").addEventListener("click", () => {
-      const statusEl = document.getElementById("copyMcStatus");
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(MC_NUMBER).then(() => {
-          statusEl.textContent = "تم نسخ رقم البطاقة " + MC_NUMBER;
-        });
-      }
     });
 
     document.getElementById("accountIdInput").addEventListener("input", updateSummary);
@@ -473,37 +478,35 @@
     });
 
     document.getElementById("checkoutBtn").addEventListener("click", () => {
-      const idVal = (verifiedId || document.getElementById("accountIdInput").value.trim());
-      if (!idVal) {
-        alert("يرجى إدخال معرف الحساب (ID) قبل تأكيد الطلب.");
+      const idVal = verifiedId || document.getElementById("accountIdInput").value.trim();
+      if (!/^\d{6,12}$/.test(idVal)) {
+        alert("يرجى إدخال معرف الحساب (ID) بالأرقام فقط قبل تأكيد الطلب.");
         return;
       }
-      const pkg = packages[selectedIndex] || packages[0];
+      const active = getActiveSelection();
       const orderNo = "XENA-" + Math.floor(100000 + Math.random() * 900000);
-      const priceText = formatPrice(pkg.iqd);
-      const idStatus = idVal === AGENCY_ID ? "موثق" : "غير مطابق لـ " + AGENCY_ID;
+      const priceText = formatPrice(active.iqd);
+      const orderTime = new Date().toLocaleString("ar-IQ", { timeZone: "Asia/Baghdad" });
 
       document.getElementById("modalDetails").innerHTML = `
         <div><strong>رقم العملية:</strong> ${orderNo}</div>
-        <div><strong>آيدي الروم:</strong> ${ROOM_ID}</div>
-        <div><strong>الآيدي:</strong> ${idVal} (${idStatus})</div>
-        <div><strong>الباقة:</strong> ${pkg.label}</div>
+        <div><strong>الآيدي:</strong> ${idVal}</div>
+        <div><strong>الروم:</strong> ${ROOM_ID}</div>
+        <div><strong>الباقة / المبلغ:</strong> ${active.label}</div>
         <div><strong>السعر:</strong> ${priceText}</div>
-        <div><strong>طريقة الدفع:</strong> ماستر كارد (${MC_HOLDER} — ${MC_NUMBER})</div>
-        <div style="margin-top:8px;color:var(--gold);">يرجى إرفاق صورة إيصال التحويل وتأكيد رقم المرجع في واتساب (${PHONE_DISPLAY}).</div>
+        <div><strong>وقت الطلب:</strong> ${orderTime}</div>
+        <div><strong>الدفع:</strong> ماستر كارد (${CARD_INFO})</div>
+        <div style="margin-top:8px;color:var(--gold);">يرجى إرفاق لقطة كاملة واضحة للتحويل في واتساب (${PHONE_DISPLAY}).</div>
       `;
 
       const msg = [
-        "مرحباً، طلب جديد من " + AGENCY_NAME,
+        "طلب شحن — " + AGENCY_NAME,
         "رقم العملية: " + orderNo,
-        "آيدي الروم: " + ROOM_ID,
-        "الآيدي: " + idVal + " (" + idStatus + ")",
-        "الباقة: " + pkg.label,
-        "السعر: " + priceText,
-        "طريقة الدفع: ماستر كارد",
-        "اسم البطاقة: " + MC_HOLDER,
-        "رقم البطاقة: " + MC_NUMBER,
-        "ملاحظة: سأرفق صورة إيصال التحويل ورقم المرجع لتأكيد وصول المبلغ."
+        `الآيدي: ${idVal} | الروم: ${ROOM_ID}`,
+        "الباقة / المبلغ: " + active.label + " (" + priceText + ")",
+        "وقت الطلب: " + orderTime,
+        "الدفع: ماستر كارد (" + CARD_INFO + ")",
+        "ملاحظة: سأرفق لقطة كاملة واضحة للتحويل."
       ].join("\n");
 
       document.getElementById("modalWaBtn").href = "https://wa.me/" + PHONE_WA + "?text=" + encodeURIComponent(msg);
@@ -526,24 +529,12 @@
           document.getElementById("summaryAgency").textContent = AGENCY_NAME;
           document.getElementById("footerAgency").textContent = AGENCY_NAME;
         }
-        if (data.agencyId) AGENCY_ID = String(data.agencyId);
-        if (data.roomId) ROOM_ID = String(data.roomId);
         if (data.phoneDisplay) PHONE_DISPLAY = String(data.phoneDisplay);
         if (data.phoneWa) PHONE_WA = String(data.phoneWa);
         if (data.usdRate) USD_RATE = Number(data.usdRate) || 1500;
-        if (data.mcHolder) {
-          MC_HOLDER = String(data.mcHolder);
-          document.getElementById("mcHolderText").textContent = MC_HOLDER;
-        }
-        if (data.mcNumber) {
-          MC_NUMBER = String(data.mcNumber);
-          document.getElementById("mcNumberText").textContent = MC_NUMBER;
-        }
-        applyRoomId();
-        const list = Array.isArray(data) ? data : data.packages;
-        if (Array.isArray(list) && list.length) {
+        if (Array.isArray(data.packages) && data.packages.length) {
           packages.length = 0;
-          packages.push(...list);
+          packages.push(...data.packages);
           selectedIndex = 0;
         }
         renderPackages();
@@ -551,7 +542,6 @@
       } catch (_) {}
     }
 
-    applyRoomId();
     renderPackages();
     updateSummary();
     loadRemotePackages();
