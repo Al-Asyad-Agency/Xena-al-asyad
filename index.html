@@ -229,12 +229,13 @@
   <div class="container">
     <header>
       <div class="brand">
-        <div class="brand-avatar-wrap">
+        <div class="brand-avatar-wrap" id="avatarWrap">
           <img
-            src="./owner.jpg"
+            src="./owner.jpeg?v=7"
             alt="منتظر محسن عبدالله — شحن زينا لايف وكالة الاسياد"
             class="brand-avatar"
             loading="eager"
+            onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://cdn.jsdelivr.net/gh/Al-Asyad-Agency/Xena-al-asyad@main/owner.jpeg?v=7';}else{document.getElementById('avatarWrap').style.display='none';}"
           />
           <span class="brand-check" aria-label="موثق">✓</span>
         </div>
