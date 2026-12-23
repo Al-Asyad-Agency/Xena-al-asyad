@@ -34,7 +34,7 @@
       padding-bottom: 96px;
     }
 
-    .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px; }
+    .container { max-width: 920px; margin: 0 auto; padding: 20px 16px; }
 
     header {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -77,11 +77,6 @@
       background: linear-gradient(135deg, var(--gold), #e09f1f);
       color: #0b0e17; box-shadow: 0 4px 16px var(--gold-glow);
     }
-
-    .grid-layout {
-      display: grid; grid-template-columns: 1fr 340px; gap: 20px; align-items: start;
-    }
-    @media (max-width: 920px) { .grid-layout { grid-template-columns: 1fr; } }
 
     .step-card {
       background: var(--surface); border: 1px solid var(--border);
@@ -183,28 +178,6 @@
       padding: 12px 14px; font-size: 0.88rem; color: #dbeafe;
     }
 
-    .summary-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 20px; position: sticky; top: 18px;
-    }
-    .quick-bar {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px;
-    }
-    .quick-btn {
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-      border-radius: 10px; padding: 8px 6px; font-family: inherit; font-weight: 800;
-      font-size: 0.82rem; cursor: pointer; transition: 0.2s;
-    }
-    .quick-btn.active {
-      border-color: var(--gold); color: var(--gold); background: rgba(245,185,66,0.12);
-    }
-    .summary-row {
-      display: flex; justify-content: space-between; gap: 10px;
-      padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.94rem;
-    }
-    .summary-row:last-of-type { border-bottom: none; }
-    .summary-total { font-size: 1.15rem; font-weight: 800; color: var(--gold); }
-
     .faq-item {
       background: var(--surface-2); border: 1px solid var(--border);
       border-radius: 12px; margin-bottom: 10px; overflow: hidden;
@@ -272,107 +245,90 @@
       </div>
     </header>
 
-    <div class="grid-layout">
-      <main>
-        <section class="step-card">
-          <div class="step-head">
-            <div class="step-num">1</div>
-            <h2>أدخل معرف الحساب (ID) في Xena Live</h2>
-          </div>
-          <div class="id-row">
-            <input id="accountIdInput" class="id-input" type="text" inputmode="numeric" placeholder="أدخل آيدي حسابك (أرقام فقط)" />
-            <input id="senderNameInput" class="id-input" type="text" placeholder="اسم المرسل في Xena (اختياري)" />
-            <button id="verifyBtn" class="btn btn-cyan" type="button">تحقق</button>
-            <button id="clearIdBtn" class="btn btn-outline" type="button">مسح</button>
-          </div>
-          <div id="verifyBox" class="verify-box">
-            <div>
-              <strong id="verifyTitle"></strong>
-              <div id="verifySub" style="font-size:0.86rem;color:var(--muted);"></div>
-            </div>
-          </div>
-        </section>
-
-        <section class="step-card">
-          <div class="step-head">
-            <div class="step-num">2</div>
-            <h2>اختر باقة الكوينزة أو أدخل مبلغاً مخصصاً</h2>
-          </div>
-          <div id="packagesGrid" class="packages-grid"></div>
-          <div class="custom-box">
-            <input
-              type="number"
-              id="customIqd"
-              class="id-input"
-              min="10000"
-              max="190000"
-              step="1000"
-              placeholder="مبلغ آخر بالدينار (حتى 190,000)"
-              inputmode="numeric"
-            />
-            <span id="customCoinsOut" class="custom-out"></span>
-            <div id="upgradeHint" class="upgrade-hint">
-              <span id="upgradeText"></span>
-              <button id="upgradeApplyBtn" class="upgrade-btn" type="button">ترقية</button>
-            </div>
-            <div class="custom-note">
-              محسوب وفق تسعيرة الوكالة المعتمدة (كل 10,000 د.ع = 52K؛ والحد الأقصى 190,000 د.ع = 1M).
-            </div>
-          </div>
-        </section>
-
-        <section class="step-card">
-          <div class="step-head">
-            <div class="step-num">3</div>
-            <h2>طريقة الدفع</h2>
-          </div>
-          <div class="payment-box">
-            <div class="payment-title">ماستر كارد (MasterCard) فقط</div>
-            <p style="color:var(--muted);font-size:0.92rem;">
-              البطاقة: <strong>1304257429</strong> — الاسم: <strong>منتظر محسن عبدالله</strong> — الروم: <strong>88RR</strong>. بعد تأكيد الطلب، أرسل لقطة كاملة واضحة للتحويل عبر واتساب إلى الرقم <strong>07711002233</strong>.
-            </p>
-          </div>
-          <div class="security-note">
-            <strong>تنبيه التحقق من التحويل:</strong> يتم تنفيذ الشحن بعد مطابقة وصول المبلغ الفعلي والتوقيت في كشف البطاقة.
-          </div>
-        </section>
-
-        <section class="step-card">
-          <div class="step-head">
-            <div class="step-num">؟</div>
-            <h2>الأسئلة الشائعة</h2>
-          </div>
-          <div class="faq-item open">
-            <button class="faq-q" type="button">كيف أتأكد من وصول تحويلي على ماستر كارد؟ <span>+</span></button>
-            <div class="faq-a">تُطابق الإدارة المبلغ والتوقيت مع وصول الرصيد على البطاقة قبل تنفيذ شحن الكوينزة.</div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-q" type="button">هل تتوفر طرق دفع أخرى مثل زين كاش أو الرصيد؟ <span>+</span></button>
-            <div class="faq-a">لا، الطريقة المعتمدة حالياً في الموقع هي ماستر كارد فقط.</div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-q" type="button">ما الذي يجب إرساله على واتساب بعد إتمام الطلب؟ <span>+</span></button>
-            <div class="faq-a">أرسل الرسالة الجاهزة التي تحتوي على رقم العملية والآيدي، وأرفق لقطة كاملة واضحة للتحويل إلى الرقم 07711002233.</div>
-          </div>
-        </section>
-      </main>
-
-      <aside class="summary-card">
-        <h2 style="font-size:1.1rem;margin-bottom:10px;">ملخص الطلب</h2>
-        <div class="quick-bar" aria-label="اختيار سريع">
-          <button type="button" class="quick-btn" data-pkg-index="0">52K</button>
-          <button type="button" class="quick-btn" data-pkg-index="4">260K</button>
-          <button type="button" class="quick-btn" data-pkg-index="18">1M</button>
+    <main>
+      <section class="step-card">
+        <div class="step-head">
+          <div class="step-num">1</div>
+          <h2>أدخل معرف الحساب (ID) في Xena Live</h2>
         </div>
-        <div class="summary-row"><span>الوكالة</span><strong id="summaryAgency">شحن زينا لايف وكالة الاسياد</strong></div>
-        <div class="summary-row"><span>الآيدي</span><strong id="summaryId">غير محدد</strong></div>
-        <div class="summary-row"><span>الروم</span><strong>88RR</strong></div>
-        <div class="summary-row"><span>الباقة</span><strong id="summaryPkg">52K كوينزة</strong></div>
-        <div class="summary-row"><span>الدفع</span><strong>ماستر كارد</strong></div>
-        <div class="summary-row"><span>الإجمالي</span><span id="summaryPrice" class="summary-total">10,000 د.ع</span></div>
-        <button id="checkoutBtn" class="btn btn-gold" type="button" style="margin-top:14px;">تأكيد الطلب وإصدار رقم العملية</button>
-      </aside>
-    </div>
+        <div class="id-row">
+          <input id="accountIdInput" class="id-input" type="text" inputmode="numeric" placeholder="أدخل آيدي حسابك (أرقام فقط)" />
+          <input id="senderNameInput" class="id-input" type="text" placeholder="اسم المرسل في Xena (اختياري)" />
+          <button id="verifyBtn" class="btn btn-cyan" type="button">تحقق</button>
+          <button id="clearIdBtn" class="btn btn-outline" type="button">مسح</button>
+        </div>
+        <div id="verifyBox" class="verify-box">
+          <div>
+            <strong id="verifyTitle"></strong>
+            <div id="verifySub" style="font-size:0.86rem;color:var(--muted);"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="step-card">
+        <div class="step-head">
+          <div class="step-num">2</div>
+          <h2>اختر باقة الكوينزة أو أدخل مبلغاً مخصصاً</h2>
+        </div>
+        <div id="packagesGrid" class="packages-grid"></div>
+        <div class="custom-box">
+          <input
+            type="number"
+            id="customIqd"
+            class="id-input"
+            min="10000"
+            max="190000"
+            step="1000"
+            placeholder="مبلغ آخر بالدينار (حتى 190,000)"
+            inputmode="numeric"
+          />
+          <span id="customCoinsOut" class="custom-out"></span>
+          <div id="upgradeHint" class="upgrade-hint">
+            <span id="upgradeText"></span>
+            <button id="upgradeApplyBtn" class="upgrade-btn" type="button">ترقية</button>
+          </div>
+          <div class="custom-note">
+            محسوب وفق تسعيرة الوكالة المعتمدة (كل 10,000 د.ع = 52K؛ والحد الأقصى 190,000 د.ع = 1M).
+          </div>
+        </div>
+      </section>
+
+      <section class="step-card">
+        <div class="step-head">
+          <div class="step-num">3</div>
+          <h2>طريقة الدفع</h2>
+        </div>
+        <div class="payment-box">
+          <div class="payment-title">ماستر كارد (MasterCard) فقط</div>
+          <p style="color:var(--muted);font-size:0.92rem;">
+            البطاقة: <strong>1304257429</strong> — الاسم: <strong>منتظر محسن عبدالله</strong> — الروم: <strong>88RR</strong>. بعد تأكيد الطلب، أرسل لقطة كاملة واضحة للتحويل عبر واتساب إلى الرقم <strong>07711002233</strong>.
+          </p>
+        </div>
+        <div class="security-note">
+          <strong>تنبيه التحقق من التحويل:</strong> يتم تنفيذ الشحن بعد مطابقة وصول المبلغ الفعلي والتوقيت في كشف البطاقة.
+        </div>
+        <button id="checkoutBtn" class="btn btn-gold" type="button" style="margin-top:16px;">تأكيد الطلب وإصدار رقم العملية</button>
+      </section>
+
+      <section class="step-card">
+        <div class="step-head">
+          <div class="step-num">؟</div>
+          <h2>الأسئلة الشائعة</h2>
+        </div>
+        <div class="faq-item open">
+          <button class="faq-q" type="button">كيف أتأكد من وصول تحويلي على ماستر كارد؟ <span>+</span></button>
+          <div class="faq-a">تُطابق الإدارة المبلغ والتوقيت مع وصول الرصيد على البطاقة قبل تنفيذ شحن الكوينزة.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">هل تتوفر طرق دفع أخرى مثل زين كاش أو الرصيد؟ <span>+</span></button>
+          <div class="faq-a">لا، الطريقة المعتمدة حالياً في الموقع هي ماستر كارد فقط.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">ما الذي يجب إرساله على واتساب بعد إتمام الطلب؟ <span>+</span></button>
+          <div class="faq-a">أرسل الرسالة الجاهزة التي تحتوي على رقم العملية والآيدي، وأرفق لقطة كاملة واضحة للتحويل إلى الرقم 07711002233.</div>
+        </div>
+      </section>
+    </main>
 
     <footer>
       <div>
@@ -444,9 +400,6 @@
     const customCoinsOut = document.getElementById("customCoinsOut");
     const upgradeHint = document.getElementById("upgradeHint");
     const upgradeText = document.getElementById("upgradeText");
-    const summaryId = document.getElementById("summaryId");
-    const summaryPkg = document.getElementById("summaryPkg");
-    const summaryPrice = document.getElementById("summaryPrice");
 
     function saveLastId(val) {
       try {
@@ -498,14 +451,6 @@
       return Number(iqd).toLocaleString("en-US") + " د.ع";
     }
 
-    function syncQuickBar() {
-      const customActive = Number(customIqdInput.value) >= 10000 && Number(customIqdInput.value) <= MAX_CUSTOM_IQD;
-      document.querySelectorAll(".quick-btn").forEach(btn => {
-        const idx = Number(btn.dataset.pkgIndex);
-        btn.classList.toggle("active", !customActive && idx === selectedIndex);
-      });
-    }
-
     function updateUpgradeHint() {
       const raw = Number(customIqdInput.value);
       suggestedUpgradeIndex = -1;
@@ -540,33 +485,10 @@
           upgradeHint.style.display = "none";
           selectedIndex = idx;
           renderPackages();
-          updateSummary();
         });
         packagesGrid.appendChild(card);
       });
-      syncQuickBar();
     }
-
-    function updateSummary() {
-      const active = getActiveSelection();
-      summaryId.textContent = verifiedId || accountIdInput.value.trim() || "غير محدد";
-      summaryPkg.textContent = active.label;
-      summaryPrice.textContent = formatPrice(active.iqd);
-      syncQuickBar();
-    }
-
-    document.querySelectorAll(".quick-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.pkgIndex);
-        if (!packages[idx]) return;
-        customIqdInput.value = "";
-        customCoinsOut.textContent = "";
-        upgradeHint.style.display = "none";
-        selectedIndex = idx;
-        renderPackages();
-        updateSummary();
-      });
-    });
 
     document.getElementById("upgradeApplyBtn").addEventListener("click", () => {
       if (suggestedUpgradeIndex === -1) return;
@@ -575,7 +497,6 @@
       upgradeHint.style.display = "none";
       selectedIndex = suggestedUpgradeIndex;
       renderPackages();
-      updateSummary();
     });
 
     customIqdInput.addEventListener("input", () => {
@@ -585,7 +506,6 @@
       customCoinsOut.textContent = res.text ? (res.valid ? `المقابل: ${res.text}` : res.text) : "";
       updateUpgradeHint();
       renderPackages();
-      updateSummary();
     });
 
     document.querySelectorAll(".currency-btn").forEach(btn => {
@@ -595,7 +515,6 @@
         currency = btn.dataset.currency;
         updateUpgradeHint();
         renderPackages();
-        updateSummary();
       });
     });
 
@@ -615,7 +534,6 @@
       box.style.display = "flex";
       title.textContent = "تم تسجيل وحفظ الآيدي (" + val + ")";
       sub.textContent = "تأكد من مطابقة هذا الرقم لحسابك قبل التحويل — الروم: " + ROOM_ID;
-      updateSummary();
     });
 
     document.getElementById("clearIdBtn").addEventListener("click", () => {
@@ -623,13 +541,11 @@
       verifiedId = "";
       clearSavedId();
       document.getElementById("verifyBox").style.display = "none";
-      updateSummary();
     });
 
     accountIdInput.addEventListener("input", () => {
       const val = accountIdInput.value.trim();
       if (val !== verifiedId) verifiedId = "";
-      updateSummary();
     });
 
     document.querySelectorAll(".faq-q").forEach(btn => {
@@ -708,7 +624,6 @@
           AGENCY_NAME = data.agencyName;
           document.title = AGENCY_NAME;
           document.getElementById("brandTitle").textContent = AGENCY_NAME;
-          document.getElementById("summaryAgency").textContent = AGENCY_NAME;
           document.getElementById("footerAgency").textContent = AGENCY_NAME;
         }
         if (data.phoneDisplay) PHONE_DISPLAY = String(data.phoneDisplay);
@@ -720,13 +635,11 @@
           selectedIndex = 0;
         }
         renderPackages();
-        updateSummary();
       } catch (_) {}
     }
 
     restoreSavedId();
     renderPackages();
-    updateSummary();
     loadRemotePackages();
   </script>
 </body>
