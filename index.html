@@ -1,199 +1,541 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>شحن زينا لايف وكالة الاسياد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #080b14;
+      --surface: #101626;
+      --surface-2: #161f35;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f4f7ff;
+      --muted: #9aa7c7;
+      --gold: #f5b942;
+      --gold-glow: rgba(245, 185, 66, 0.25);
+      --cyan: #38bdf8;
+      --cyan-glow: rgba(56, 189, 248, 0.22);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
-      padding: 16px;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: #f8fafc;
-      color: #0f172a;
-      line-height: 1.6;
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, rgba(245,185,66,0.10), transparent 40%),
+                  radial-gradient(circle at bottom left, rgba(56,189,248,0.10), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.7;
+      padding-bottom: 96px;
     }
-    .wrap { max-width: 860px; margin: 0 auto; }
-    .card {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px; }
+
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px 22px; margin-bottom: 22px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
     }
-    h1 { margin: 0 0 6px; font-size: 1.35rem; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
+    .brand h1 { font-size: 1.45rem; font-weight: 800; color: var(--gold); }
+    .brand p { font-size: 0.9rem; color: var(--muted); }
+
+    .currency-toggle {
+      display: flex; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 4px; gap: 4px;
     }
-    .pkg {
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #0f172a;
-      border-radius: 10px;
-      padding: 10px;
-      text-align: center;
-      cursor: pointer;
+    .currency-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-family: inherit; font-weight: 700; padding: 8px 14px;
+      border-radius: 9px; cursor: pointer; transition: 0.2s;
     }
-    .pkg.active {
-      border-color: #0284c7;
-      background: #e0f2fe;
-      font-weight: 700;
+    .currency-btn.active {
+      background: linear-gradient(135deg, var(--gold), #e09f1f);
+      color: #0b0e17; box-shadow: 0 4px 16px var(--gold-glow);
     }
-    input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 10px 12px;
-      margin-top: 6px;
-      border: 1px solid #94a3b8;
-      border-radius: 8px;
-      font-size: 1rem;
+
+    .grid-layout {
+      display: grid; grid-template-columns: 1fr 340px; gap: 20px; align-items: start;
     }
-    .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    @media (max-width: 920px) { .grid-layout { grid-template-columns: 1fr; } }
+
+    .step-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; margin-bottom: 18px;
+    }
+    .step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .step-num {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #d98a1c);
+      color: #090c14; font-weight: 800; display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .step-head h2 { font-size: 1.15rem; font-weight: 800; }
+
+    .id-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .id-input {
+      flex: 1; min-width: 210px; background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 12px;
+      color: var(--text); font-family: inherit; font-size: 1rem; padding: 12px 14px;
+      outline: none;
+    }
+    .id-input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px var(--cyan-glow); }
+
     .btn {
-      display: inline-block;
-      padding: 9px 14px;
-      border-radius: 8px;
-      border: 0;
+      border: none; border-radius: 12px; font-family: inherit; font-weight: 700;
+      padding: 12px 18px; cursor: pointer; transition: 0.2s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       text-decoration: none;
-      font-weight: 700;
-      cursor: pointer;
     }
-    .btn-copy { background: #0284c7; color: #fff; }
-    .btn-wa { background: #16a34a; color: #fff; }
-    .btn-tel { background: #334155; color: #fff; }
-    .ok { color: #15803d; font-weight: 700; }
-    .warn { color: #b45309; font-weight: 700; }
+    .btn-cyan {
+      background: linear-gradient(135deg, var(--cyan), #0284c7);
+      color: #05111a; box-shadow: 0 6px 20px var(--cyan-glow);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #e09f1f);
+      color: #090c14; box-shadow: 0 6px 22px var(--gold-glow); width: 100%;
+    }
+    .btn-whatsapp { background: #16a34a; color: #fff; width: 100%; }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .verify-box {
+      margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+      background: rgba(34, 197, 94, 0.10); border: 1px solid rgba(34, 197, 94, 0.35);
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      flex-wrap: wrap;
+    }
+    .verify-box.warn {
+      background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.45);
+    }
+    .badge-verified {
+      background: rgba(245, 185, 66, 0.18); color: var(--gold);
+      border: 1px solid rgba(245, 185, 66, 0.45);
+      padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+    }
+
+    .packages-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px;
+    }
+    .pkg-card {
+      position: relative; background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 12px; text-align: center; cursor: pointer; transition: 0.2s;
+    }
+    .pkg-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+    .pkg-card.active {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(245,185,66,0.16), var(--surface-2));
+      box-shadow: 0 0 0 2px rgba(245,185,66,0.35);
+    }
+    .pkg-badge {
+      position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
+      background: var(--gold); color: #090c14; font-size: 0.72rem; font-weight: 800;
+      padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .pkg-coins { font-size: 1.12rem; font-weight: 800; color: var(--text); margin-top: 4px; }
+    .pkg-price { font-size: 0.92rem; color: var(--gold); font-weight: 700; margin-top: 4px; }
+
+    .payment-box {
+      background: var(--surface-2); border: 1px solid rgba(245,185,66,0.4);
+      border-radius: 14px; padding: 16px;
+    }
+    .payment-title { font-weight: 800; color: var(--gold); margin-bottom: 6px; }
+    .mc-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
+    }
+    .security-note {
+      margin-top: 12px; background: rgba(56,189,248,0.09);
+      border: 1px solid rgba(56,189,248,0.3); border-radius: 12px;
+      padding: 12px 14px; font-size: 0.88rem; color: #dbeafe;
+    }
+
+    .summary-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; position: sticky; top: 18px;
+    }
+    .summary-row {
+      display: flex; justify-content: space-between; gap: 10px;
+      padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.94rem;
+    }
+    .summary-row:last-of-type { border-bottom: none; }
+    .summary-total { font-size: 1.15rem; font-weight: 800; color: var(--gold); }
+
+    .faq-item {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; margin-bottom: 10px; overflow: hidden;
+    }
+    .faq-q {
+      width: 100%; background: transparent; border: none; color: var(--text);
+      font-family: inherit; font-weight: 700; text-align: right;
+      padding: 14px 16px; cursor: pointer; display: flex; justify-content: space-between;
+    }
+    .faq-a { display: none; padding: 0 16px 14px; color: var(--muted); font-size: 0.92rem; }
+    .faq-item.open .faq-a { display: block; }
+
+    footer {
+      margin-top: 24px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal {
+      width: 100%; max-width: 480px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 22px;
+    }
+    .modal h3 { font-size: 1.2rem; color: var(--gold); margin-bottom: 10px; }
+    .modal-details {
+      background: var(--surface-2); border-radius: 12px; padding: 14px;
+      font-size: 0.92rem; margin-bottom: 14px;
+    }
+
+    .wa-float {
+      position: fixed; bottom: 20px; left: 20px; z-index: 40;
+      background: #16a34a; color: #fff; text-decoration: none;
+      padding: 12px 18px; border-radius: 999px; font-weight: 800;
+      box-shadow: 0 10px 26px rgba(22,163,74,0.4);
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card">
-      <h1>شحن زينا لايف وكالة الاسياد</h1>
-      <div>الدفع عبر ماستر كارد فقط — الآيدي الموثق: <strong>16585077</strong></div>
-    </div>
-
-    <div class="card">
-      <strong>اختر باقة كوينزة</strong>
-      <div id="pkg-grid" class="grid"></div>
-    </div>
-
-    <div class="card">
-      <label for="xena-id">آيدي المستخدم في Xena:</label>
-      <input id="xena-id" type="text" inputmode="numeric" placeholder="مثال: 16585077" oninput="updateOrder()">
-      <div id="id-check" style="margin-top:6px;">أدخل الآيدي للتحقق من التسجيل.</div>
-
-      <div style="margin-top:12px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;">
-        <div>الاسم: <strong>منتظر محسن عبدالله</strong></div>
-        <div style="margin-top:6px;">
-          رقم الماستر: <strong id="mc-num" dir="ltr">1304257429</strong>
-          <button type="button" class="btn btn-copy" style="margin-right:8px;padding:4px 10px;" onclick="copyMc()">نسخ الرقم</button>
-        </div>
-        <div id="order-summary" style="margin-top:8px;font-weight:700;"></div>
-        <small id="mc-note" style="display:block;margin-top:6px;color:#475569;">
-          تنبيه: الدفع عبر ماستر كارد فقط مع مطابقة كشف التحويل قبل إرسال الكوينزة.
-        </small>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1 id="brandTitle">شحن زينا لايف وكالة الاسياد</h1>
+        <p>شحن فوري ومباشر لكوينزة Xena Live — الدفع عبر ماستر كارد فقط</p>
       </div>
+      <div class="currency-toggle" role="group" aria-label="تبديل العملة">
+        <button class="currency-btn active" data-currency="IQD">IQD د.ع</button>
+        <button class="currency-btn" data-currency="USD">USD $</button>
+      </div>
+    </header>
 
-      <div class="btns">
-        <a id="wa-link" class="btn btn-wa" href="https://wa.me/9647711002233" target="_blank" rel="noopener">إرسال الطلب عبر واتساب (07711002233)</a>
-        <a class="btn btn-tel" href="tel:+9647711002233">اتصال مباشر</a>
+    <div class="grid-layout">
+      <main>
+        <section class="step-card">
+          <div class="step-head">
+            <div class="step-num">1</div>
+            <h2>أدخل معرف الحساب (ID) في Xena Live</h2>
+          </div>
+          <div class="id-row">
+            <input id="accountIdInput" class="id-input" type="text" inputmode="numeric" placeholder="مثال: 16585077" />
+            <button id="verifyBtn" class="btn btn-cyan" type="button">تحقق</button>
+          </div>
+          <div id="verifyBox" class="verify-box">
+            <div>
+              <strong id="verifyTitle"></strong>
+              <div id="verifySub" style="font-size:0.86rem;color:var(--muted);"></div>
+            </div>
+            <span id="verifyBadge" class="badge-verified" style="display:none;">حساب موثّق</span>
+          </div>
+        </section>
+
+        <section class="step-card">
+          <div class="step-head">
+            <div class="step-num">2</div>
+            <h2>اختر باقة الكوينزة</h2>
+          </div>
+          <div id="packagesGrid" class="packages-grid"></div>
+        </section>
+
+        <section class="step-card">
+          <div class="step-head">
+            <div class="step-num">3</div>
+            <h2>طريقة الدفع</h2>
+          </div>
+          <div class="payment-box">
+            <div class="payment-title">ماستر كارد (MasterCard) فقط</div>
+            <p style="color:var(--muted);font-size:0.92rem;">
+              اسم صاحب البطاقة: <strong id="mcHolderText">منتظر محسن عبدالله</strong>
+            </p>
+            <div class="mc-row">
+              <div>رقم البطاقة: <strong id="mcNumberText" dir="ltr">1304257429</strong></div>
+              <button id="copyMcBtn" class="btn btn-outline" type="button" style="padding:7px 12px;">نسخ الرقم</button>
+            </div>
+            <div id="copyMcStatus" style="margin-top:6px;font-size:0.84rem;color:var(--cyan);"></div>
+          </div>
+          <div class="security-note">
+            <strong>تنبيه التحقق من التحويل:</strong> لا يتم إرسال الكوينزة اعتماداً على لقطة شاشة فقط؛ يتم التنفيذ بعد مطابقة وصول المبلغ الفعلي، والتوقيت، ورقم العملية في كشف البطاقة إلى الرقم <strong>07711002233</strong>.
+          </div>
+        </section>
+
+        <section class="step-card">
+          <div class="step-head">
+            <div class="step-num">؟</div>
+            <h2>الأسئلة الشائعة</h2>
+          </div>
+          <div class="faq-item open">
+            <button class="faq-q" type="button">كيف أتأكد من وصول تحويلي على ماستر كارد؟ <span>+</span></button>
+            <div class="faq-a">تُطابق الإدارة المبلغ الدقيق والتوقيت ورقم المرجع من إشعار البنك أو كشف الحساب الرسمي قبل تنفيذ شحن الكوينزة.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">هل تتوفر طرق دفع أخرى مثل زين كاش أو الرصيد؟ <span>+</span></button>
+            <div class="faq-a">لا، الطريقة المعتمدة حالياً في الموقع هي ماستر كارد فقط.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">ما الذي يجب إرساله على واتساب بعد إتمام الطلب؟ <span>+</span></button>
+            <div class="faq-a">أرسل الرسالة الجاهزة التي تحتوي على رقم العملية والآيدي، وأرفق صورة واضحة لإيصال التحويل إلى الرقم 07711002233.</div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="summary-card">
+        <h2 style="font-size:1.1rem;margin-bottom:10px;">ملخص الطلب</h2>
+        <div class="summary-row"><span>الوكالة</span><strong id="summaryAgency">شحن زينا لايف وكالة الاسياد</strong></div>
+        <div class="summary-row"><span>الآيدي</span><strong id="summaryId">غير محدد</strong></div>
+        <div class="summary-row"><span>الباقة</span><strong id="summaryPkg">52K كوينزة</strong></div>
+        <div class="summary-row"><span>الدفع</span><strong>ماستر كارد</strong></div>
+        <div class="summary-row"><span>الإجمالي</span><span id="summaryPrice" class="summary-total">10,000 د.ع</span></div>
+        <button id="checkoutBtn" class="btn btn-gold" type="button" style="margin-top:14px;">تأكيد الطلب وإصدار رقم العملية</button>
+      </aside>
+    </div>
+
+    <footer>
+      <div>
+        <strong id="footerAgency">شحن زينا لايف وكالة الاسياد</strong>
+        <div style="color:var(--muted);font-size:0.9rem;">هاتف الدعم: 07711002233 / +964 771 100 2233</div>
+      </div>
+      <div class="contact-actions">
+        <a class="btn btn-outline" href="tel:+9647711002233">اتصال مباشر</a>
+        <a class="btn btn-whatsapp" style="width:auto;" href="https://wa.me/9647711002233" target="_blank" rel="noopener">واتساب الوكالة</a>
+      </div>
+    </footer>
+  </div>
+
+  <a class="wa-float" href="https://wa.me/9647711002233" target="_blank" rel="noopener">واتساب 07711002233</a>
+
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3>تم إنشاء طلب الشحن</h3>
+      <div id="modalDetails" class="modal-details"></div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <a id="modalWaBtn" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener">إرسال الطلب وإثبات التحويل عبر واتساب</a>
+        <button id="closeModalBtn" class="btn btn-outline" type="button">إغلاق</button>
       </div>
     </div>
   </div>
 
   <script>
-    const MC_HOLDER = 'منتظر محسن عبدالله';
-    const MC_NUMBER = '1304257429';
-    const VERIFIED_ID = '16585077';
-    const WA_PHONE = '9647711002233';
+    let AGENCY_NAME = "شحن زينا لايف وكالة الاسياد";
+    let AGENCY_ID = "16585077";
+    let PHONE_DISPLAY = "07711002233";
+    let PHONE_WA = "9647711002233";
+    let USD_RATE = 1500;
+    let MC_HOLDER = "منتظر محسن عبدالله";
+    let MC_NUMBER = "1304257429";
 
-    const FALLBACK = Array.from({ length: 19 }, (_, i) => {
-      const n = i + 1;
-      return {
-        coins: n === 19 ? '1M كوينزة' : (n * 52) + 'K كوينزة',
-        price: (n * 10000).toLocaleString('en-US') + ' د.ع'
-      };
-    });
+    const packages = [
+      { label: "52K كوينزة", iqd: 10000, badge: "" },
+      { label: "104K كوينزة", iqd: 20000, badge: "" },
+      { label: "156K كوينزة", iqd: 30000, badge: "" },
+      { label: "208K كوينزة", iqd: 40000, badge: "" },
+      { label: "260K كوينزة", iqd: 50000, badge: "الأكثر طلباً" },
+      { label: "312K كوينزة", iqd: 60000, badge: "" },
+      { label: "364K كوينزة", iqd: 70000, badge: "" },
+      { label: "416K كوينزة", iqd: 80000, badge: "" },
+      { label: "468K كوينزة", iqd: 90000, badge: "" },
+      { label: "520K كوينزة", iqd: 100000, badge: "عرض مميز" },
+      { label: "572K كوينزة", iqd: 110000, badge: "" },
+      { label: "624K كوينزة", iqd: 120000, badge: "" },
+      { label: "676K كوينزة", iqd: 130000, badge: "" },
+      { label: "728K كوينزة", iqd: 140000, badge: "" },
+      { label: "780K كوينزة", iqd: 150000, badge: "" },
+      { label: "832K كوينزة", iqd: 160000, badge: "" },
+      { label: "884K كوينزة", iqd: 170000, badge: "" },
+      { label: "936K كوينزة", iqd: 180000, badge: "" },
+      { label: "1M كوينزة", iqd: 190000, badge: "باقة VIP" }
+    ];
 
-    let currentPkg = FALLBACK[0];
+    let currency = "IQD";
+    let selectedIndex = 0;
+    let verifiedId = "";
 
-    function renderGrid(list) {
-      const grid = document.getElementById('pkg-grid');
-      grid.innerHTML = '';
-      list.forEach((pkg, idx) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'pkg' + (idx === 0 ? ' active' : '');
-        b.innerHTML = '<div>' + pkg.coins + '</div><div style="color:#0284c7;margin-top:4px;">' + pkg.price + '</div>';
-        b.onclick = () => {
-          document.querySelectorAll('.pkg').forEach(el => el.classList.remove('active'));
-          b.classList.add('active');
-          currentPkg = pkg;
-          updateOrder();
-        };
-        grid.appendChild(b);
+    const packagesGrid = document.getElementById("packagesGrid");
+    const summaryId = document.getElementById("summaryId");
+    const summaryPkg = document.getElementById("summaryPkg");
+    const summaryPrice = document.getElementById("summaryPrice");
+
+    function formatPrice(iqd) {
+      if (currency === "USD") {
+        return "$" + (iqd / USD_RATE).toFixed(2);
+      }
+      return Number(iqd).toLocaleString("en-US") + " د.ع";
+    }
+
+    function renderPackages() {
+      packagesGrid.innerHTML = "";
+      packages.forEach((pkg, idx) => {
+        const card = document.createElement("div");
+        card.className = "pkg-card" + (idx === selectedIndex ? " active" : "");
+        card.innerHTML = `
+          ${pkg.badge ? `<span class="pkg-badge">${pkg.badge}</span>` : ""}
+          <div class="pkg-coins">${pkg.label}</div>
+          <div class="pkg-price">${formatPrice(pkg.iqd)}</div>
+        `;
+        card.addEventListener("click", () => {
+          selectedIndex = idx;
+          renderPackages();
+          updateSummary();
+        });
+        packagesGrid.appendChild(card);
       });
     }
 
-    function updateOrder() {
-      const id = (document.getElementById('xena-id').value || '').trim();
-      const check = document.getElementById('id-check');
-      let statusText = 'غير مدخل';
-
-      if (!id) {
-        check.className = '';
-        check.textContent = 'أدخل الآيدي للتحقق من التسجيل.';
-      } else if (id === VERIFIED_ID) {
-        check.className = 'ok';
-        check.textContent = '✓ وكالة الأسياد — حساب موثق (16585077)';
-        statusText = 'موثق (16585077)';
-      } else {
-        check.className = 'warn';
-        check.textContent = '⚠ تحذير: هذا الآيدي لا يطابق وكالة الأسياد الموثقة (16585077).';
-        statusText = 'غير مطابق لـ 16585077';
-      }
-
-      document.getElementById('order-summary').textContent =
-        'الباقة المختارة: ' + currentPkg.coins + ' — السعر: ' + currentPkg.price;
-
-      const msg = [
-        'طلب شحن زينا لايف وكالة الاسياد',
-        'الآيدي: ' + (id || 'غير محدد') + ' (' + statusText + ')',
-        'الباقة: ' + currentPkg.coins + ' (' + currentPkg.price + ')',
-        'الدفع: ماستر كارد فقط',
-        'الاسم: ' + MC_HOLDER,
-        'رقم الماستر: ' + MC_NUMBER
-      ].join('\n');
-
-      document.getElementById('wa-link').href =
-        'https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(msg);
+    function updateSummary() {
+      const pkg = packages[selectedIndex] || { label: "52K كوينزة", iqd: 10000 };
+      summaryId.textContent = verifiedId || document.getElementById("accountIdInput").value.trim() || "غير محدد";
+      summaryPkg.textContent = pkg.label;
+      summaryPrice.textContent = formatPrice(pkg.iqd);
     }
 
-    function copyMc() {
+    document.querySelectorAll(".currency-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".currency-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currency = btn.dataset.currency;
+        renderPackages();
+        updateSummary();
+      });
+    });
+
+    document.getElementById("verifyBtn").addEventListener("click", () => {
+      const val = document.getElementById("accountIdInput").value.trim();
+      const box = document.getElementById("verifyBox");
+      const title = document.getElementById("verifyTitle");
+      const sub = document.getElementById("verifySub");
+      const badge = document.getElementById("verifyBadge");
+
+      if (!val) {
+        alert("يرجى إدخال رقم الآيدي أولاً.");
+        return;
+      }
+
+      verifiedId = val;
+      box.style.display = "flex";
+
+      if (val === AGENCY_ID) {
+        box.classList.remove("warn");
+        title.textContent = "وكالة الأسياد";
+        sub.textContent = "تم التعرف على آيدي الوكالة الموثق (" + val + ").";
+        badge.style.display = "inline-block";
+      } else {
+        box.classList.add("warn");
+        title.textContent = "تنبيه: الآيدي (" + val + ") لا يطابق وكالة الأسياد";
+        sub.textContent = "الآيدي الموثق هو " + AGENCY_ID + " — تأكد من الرقم قبل التحويل.";
+        badge.style.display = "none";
+      }
+      updateSummary();
+    });
+
+    document.getElementById("copyMcBtn").addEventListener("click", () => {
+      const statusEl = document.getElementById("copyMcStatus");
       if (navigator.clipboard) {
         navigator.clipboard.writeText(MC_NUMBER).then(() => {
-          document.getElementById('mc-note').textContent =
-            'تم نسخ رقم الماستر 1304257429 — أرسل صورة الكشف إلى 07711002233.';
+          statusEl.textContent = "تم نسخ رقم البطاقة " + MC_NUMBER;
         });
       }
+    });
+
+    document.getElementById("accountIdInput").addEventListener("input", updateSummary);
+
+    document.querySelectorAll(".faq-q").forEach(btn => {
+      btn.addEventListener("click", () => {
+        btn.parentElement.classList.toggle("open");
+      });
+    });
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      const idVal = (verifiedId || document.getElementById("accountIdInput").value.trim());
+      if (!idVal) {
+        alert("يرجى إدخال معرف الحساب (ID) قبل تأكيد الطلب.");
+        return;
+      }
+      const pkg = packages[selectedIndex] || packages[0];
+      const orderNo = "XENA-" + Math.floor(100000 + Math.random() * 900000);
+      const priceText = formatPrice(pkg.iqd);
+      const idStatus = idVal === AGENCY_ID ? "موثق" : "غير مطابق لـ " + AGENCY_ID;
+
+      document.getElementById("modalDetails").innerHTML = `
+        <div><strong>رقم العملية:</strong> ${orderNo}</div>
+        <div><strong>الآيدي:</strong> ${idVal} (${idStatus})</div>
+        <div><strong>الباقة:</strong> ${pkg.label}</div>
+        <div><strong>السعر:</strong> ${priceText}</div>
+        <div><strong>طريقة الدفع:</strong> ماستر كارد (${MC_HOLDER} — ${MC_NUMBER})</div>
+        <div style="margin-top:8px;color:var(--gold);">يرجى إرفاق صورة إيصال التحويل وتأكيد رقم المرجع في واتساب (${PHONE_DISPLAY}).</div>
+      `;
+
+      const msg = [
+        "مرحباً، طلب جديد من " + AGENCY_NAME,
+        "رقم العملية: " + orderNo,
+        "الآيدي: " + idVal + " (" + idStatus + ")",
+        "الباقة: " + pkg.label,
+        "السعر: " + priceText,
+        "طريقة الدفع: ماستر كارد",
+        "اسم البطاقة: " + MC_HOLDER,
+        "رقم البطاقة: " + MC_NUMBER,
+        "ملاحظة: سأرفق صورة إيصال التحويل ورقم المرجع لتأكيد وصول المبلغ."
+      ].join("\n");
+
+      document.getElementById("modalWaBtn").href = "https://wa.me/" + PHONE_WA + "?text=" + encodeURIComponent(msg);
+      document.getElementById("modalBackdrop").classList.add("show");
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("modalBackdrop").classList.remove("show");
+    });
+
+    async function loadRemotePackages() {
+      try {
+        const res = await fetch("./packages.json?v=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.agencyName) {
+          AGENCY_NAME = data.agencyName;
+          document.title = AGENCY_NAME;
+          document.getElementById("brandTitle").textContent = AGENCY_NAME;
+          document.getElementById("summaryAgency").textContent = AGENCY_NAME;
+          document.getElementById("footerAgency").textContent = AGENCY_NAME;
+        }
+        if (data.agencyId) AGENCY_ID = String(data.agencyId);
+        if (data.phoneDisplay) PHONE_DISPLAY = String(data.phoneDisplay);
+        if (data.phoneWa) PHONE_WA = String(data.phoneWa);
+        if (data.usdRate) USD_RATE = Number(data.usdRate) || 1500;
+        if (data.mcHolder) {
+          MC_HOLDER = String(data.mcHolder);
+          document.getElementById("mcHolderText").textContent = MC_HOLDER;
+        }
+        if (data.mcNumber) {
+          MC_NUMBER = String(data.mcNumber);
+          document.getElementById("mcNumberText").textContent = MC_NUMBER;
+        }
+        const list = Array.isArray(data) ? data : data.packages;
+        if (Array.isArray(list) && list.length) {
+          packages.length = 0;
+          packages.push(...list);
+          selectedIndex = 0;
+        }
+        renderPackages();
+        updateSummary();
+      } catch (_) {}
     }
 
-    renderGrid(FALLBACK);
-    updateOrder();
-
-    fetch('./packages.json', { cache: 'no-store' })
-      .then(r => r.ok ? r.json() : null)
-      .then(data => {
-        if (Array.isArray(data) && data.length) {
-          currentPkg = data[0];
-          renderGrid(data);
-          updateOrder();
-        }
-      })
-      .catch(() => {});
+    renderPackages();
+    updateSummary();
+    loadRemotePackages();
   </script>
 </body>
 </html>
