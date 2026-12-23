@@ -42,6 +42,24 @@
       border-radius: var(--radius); padding: 18px 22px; margin-bottom: 22px;
       box-shadow: 0 12px 32px rgba(0,0,0,0.35);
     }
+    .brand { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 240px; }
+    .brand-avatar-wrap {
+      position: relative; width: 64px; height: 64px; flex-shrink: 0;
+    }
+    .brand-avatar {
+      width: 64px; height: 64px; border-radius: 50%;
+      object-fit: cover; border: 2px solid var(--gold);
+      box-shadow: 0 0 0 3px rgba(245,185,66,0.18);
+      display: block; background: var(--surface-2);
+    }
+    .brand-check {
+      position: absolute; bottom: -2px; left: -2px;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--gold); color: #090c14;
+      font-size: 0.78rem; font-weight: 800;
+      display: grid; place-items: center;
+      border: 2px solid var(--surface);
+    }
     .brand h1 { font-size: 1.45rem; font-weight: 800; color: var(--gold); }
     .brand p { font-size: 0.9rem; color: var(--muted); }
 
@@ -211,8 +229,19 @@
   <div class="container">
     <header>
       <div class="brand">
-        <h1 id="brandTitle">شحن زينا لايف وكالة الاسياد</h1>
-        <p>شحن فوري ومباشر لكوينزة Xena Live — الدفع عبر ماستر كارد فقط</p>
+        <div class="brand-avatar-wrap">
+          <img
+            src="./owner.jpg"
+            alt="منتظر محسن عبدالله — شحن زينا لايف وكالة الاسياد"
+            class="brand-avatar"
+            loading="eager"
+          />
+          <span class="brand-check" aria-label="موثق">✓</span>
+        </div>
+        <div>
+          <h1 id="brandTitle">شحن زينا لايف وكالة الاسياد</h1>
+          <p>شحن فوري ومباشر لكوينزة Xena Live — الدفع عبر ماستر كارد فقط</p>
+        </div>
       </div>
       <div class="currency-toggle" role="group" aria-label="تبديل العملة">
         <button class="currency-btn active" data-currency="IQD">IQD د.ع</button>
