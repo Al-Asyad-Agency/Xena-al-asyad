@@ -100,6 +100,15 @@
     }
     .id-input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px var(--cyan-glow); }
 
+    .last-id-bar {
+      margin-top: 10px; padding: 10px 14px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      display: none; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted);
+    }
+    .last-id-actions { display: flex; gap: 8px; }
+    .btn-sm { padding: 6px 12px; font-size: 0.84rem; border-radius: 9px; }
+
     .btn {
       border: none; border-radius: 12px; font-family: inherit; font-weight: 700;
       padding: 12px 18px; cursor: pointer; transition: 0.2s;
@@ -255,7 +264,13 @@
           <input id="accountIdInput" class="id-input" type="text" inputmode="numeric" placeholder="أدخل آيدي حسابك (أرقام فقط)" />
           <input id="senderNameInput" class="id-input" type="text" placeholder="اسم المرسل في Xena (اختياري)" />
           <button id="verifyBtn" class="btn btn-cyan" type="button">تحقق</button>
-          <button id="clearIdBtn" class="btn btn-outline" type="button">مسح</button>
+        </div>
+        <div id="lastIdBar" class="last-id-bar">
+          <span>آخر معرف أدخلته: <strong id="lastIdValue" style="color:var(--gold);"></strong></span>
+          <div class="last-id-actions">
+            <button id="useLastIdBtn" class="btn btn-outline btn-sm" type="button">استخدام</button>
+            <button id="clearIdBtn" class="btn btn-outline btn-sm" type="button">مسح</button>
+          </div>
         </div>
         <div id="verifyBox" class="verify-box">
           <div>
@@ -391,40 +406,47 @@
     let currency = "IQD";
     let selectedIndex = 0;
     let verifiedId = "";
+    let savedLastId = "";
     let lastOneLineSummary = "";
     let suggestedUpgradeIndex = -1;
 
     const accountIdInput = document.getElementById("accountIdInput");
+    const lastIdBar = document.getElementById("lastIdBar");
+    const lastIdValue = document.getElementById("lastIdValue");
     const packagesGrid = document.getElementById("packagesGrid");
     const customIqdInput = document.getElementById("customIqd");
     const customCoinsOut = document.getElementById("customCoinsOut");
     const upgradeHint = document.getElementById("upgradeHint");
     const upgradeText = document.getElementById("upgradeText");
 
+    function renderLastIdBar() {
+      if (/^\d{6,12}$/.test(savedLastId)) {
+        lastIdValue.textContent = savedLastId;
+        lastIdBar.style.display = "flex";
+      } else {
+        lastIdBar.style.display = "none";
+      }
+    }
+
     function saveLastId(val) {
-      try {
-        if (/^\d{6,12}$/.test(val)) localStorage.setItem(STORAGE_ID_KEY, val);
-      } catch (_) {}
+      if (!/^\d{6,12}$/.test(val)) return;
+      savedLastId = val;
+      try { localStorage.setItem(STORAGE_ID_KEY, val); } catch (_) {}
+      renderLastIdBar();
     }
 
     function clearSavedId() {
-      try {
-        localStorage.removeItem(STORAGE_ID_KEY);
-      } catch (_) {}
+      savedLastId = "";
+      try { localStorage.removeItem(STORAGE_ID_KEY); } catch (_) {}
+      renderLastIdBar();
     }
 
-    function restoreSavedId() {
+    function loadSavedIdHint() {
       try {
         const saved = (localStorage.getItem(STORAGE_ID_KEY) || "").trim();
-        if (/^\d{6,12}$/.test(saved)) {
-          accountIdInput.value = saved;
-          verifiedId = saved;
-          const box = document.getElementById("verifyBox");
-          box.style.display = "flex";
-          document.getElementById("verifyTitle").textContent = "تم استعادة آخر آيدي محفوظ (" + saved + ")";
-          document.getElementById("verifySub").textContent = "يمكنك تغييره أو الضغط على مسح — الروم: " + ROOM_ID;
-        }
+        if (/^\d{6,12}$/.test(saved)) savedLastId = saved;
       } catch (_) {}
+      renderLastIdBar();
     }
 
     function calcCustomCoins(iqd) {
@@ -536,11 +558,19 @@
       sub.textContent = "تأكد من مطابقة هذا الرقم لحسابك قبل التحويل — الروم: " + ROOM_ID;
     });
 
+    document.getElementById("useLastIdBtn").addEventListener("click", () => {
+      if (!savedLastId) return;
+      accountIdInput.value = savedLastId;
+      verifiedId = savedLastId;
+      const box = document.getElementById("verifyBox");
+      box.style.display = "flex";
+      document.getElementById("verifyTitle").textContent = "تم تسجيل الآيدي (" + savedLastId + ")";
+      document.getElementById("verifySub").textContent = "تأكد من مطابقة هذا الرقم لحسابك قبل التحويل — الروم: " + ROOM_ID;
+    });
+
     document.getElementById("clearIdBtn").addEventListener("click", () => {
-      accountIdInput.value = "";
-      verifiedId = "";
       clearSavedId();
-      document.getElementById("verifyBox").style.display = "none";
+      if (!verifiedId) accountIdInput.value = "";
     });
 
     accountIdInput.addEventListener("input", () => {
@@ -638,7 +668,7 @@
       } catch (_) {}
     }
 
-    restoreSavedId();
+    loadSavedIdHint();
     renderPackages();
     loadRemotePackages();
   </script>
