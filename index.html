@@ -1,241 +1,90 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>شحن زينا لايف وكالة الاسياد</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --border: #334155;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 16px;
-      line-height: 1.6;
-    }
-    .container { max-width: 820px; margin: 0 auto; }
-    .hero, .box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    h1 { margin: 0 0 6px; font-size: 1.4rem; }
-    .muted { color: var(--muted); font-size: 0.92rem; }
-    .packages-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
-    }
-    .pkg-btn {
-      background: #0f172a;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .pkg-btn.active { border-color: var(--accent); outline: 2px solid rgba(56, 189, 248, 0.35); }
-    .pkg-coins { font-weight: 700; font-size: 1.05rem; }
-    .pkg-price { color: var(--accent); font-size: 0.92rem; margin-top: 4px; }
-    input {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #0f172a;
-      color: var(--text);
-      font-size: 1rem;
-      margin-top: 6px;
-    }
-    .verify-ok { color: var(--ok); font-weight: 700; }
-    .verify-warn { color: var(--warn); font-weight: 700; }
-    .mc-card {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 12px;
-    }
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-    .btn {
-      display: inline-block;
-      text-decoration: none;
-      border: 0;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.95rem;
-    }
-    .btn-copy { background: var(--accent); color: #0f172a; }
-    .btn-wa { background: #16a34a; color: #fff; }
-    .btn-tel { background: #334155; color: #fff; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="hero">
-      <h1>شحن زينا لايف وكالة الاسياد</h1>
-      <div class="muted">الدفع عبر ماستر كارد فقط — الآيدي الموثق للوكالة: <strong>16585077</strong></div>
-    </div>
-
-    <div class="box">
-      <strong>اختر باقة كوينزة</strong>
-      <div id="packages-grid" class="packages-grid"></div>
-    </div>
-
-    <section id="asyad-checkout" class="box">
-      <h2 style="margin:0 0 10px;font-size:1.15rem;">إتمام شحن زينا لايف وكالة الاسياد (ماستر كارد فقط)</h2>
-
-      <label for="xena-user-id">آيدي المستخدم في Xena:</label>
-      <input id="xena-user-id" type="text" inputmode="numeric" placeholder="مثال: 16585077" oninput="syncCheckout()" />
-      <div id="agency-verify-msg" class="muted" style="margin-top:6px;"></div>
-
-      <div id="mastercard-box" class="mc-card">
-        <div>الاسم: <strong id="mc-name">منتظر محسن عبدالله</strong></div>
-        <div style="margin-top:6px;">
-          رقم الماستر: <strong id="mc-number" dir="ltr">1304257429</strong>
-          <button type="button" class="btn btn-copy" style="margin-right:8px;padding:5px 12px;" onclick="copyMasterCard()">نسخ الرقم</button>
-        </div>
-        <div id="mc-summary" style="margin-top:8px;font-weight:600;"></div>
-        <small id="mc-copy-status" class="muted" style="display:block;margin-top:6px;">
-          تنبيه: الدفع عبر ماستر كارد فقط مع مطابقة كشف التحويل قبل إرسال الكوينزة.
-        </small>
-      </div>
-
-      <div class="actions">
-        <a id="wa-order-link" class="btn btn-wa" href="https://wa.me/9647711002233" target="_blank" rel="noopener">
-          إرسال الطلب عبر واتساب (07711002233)
-        </a>
-        <a class="btn btn-tel" href="tel:+9647711002233">اتصال مباشر</a>
-      </div>
-    </section>
+<div id="asyad-mc-box" dir="rtl" style="margin:14px 0;padding:12px;border-radius:10px;border:1px solid currentColor;">
+  <div><strong>بيانات التحويل (ماستر كارد فقط)</strong></div>
+  <div style="margin-top:4px;">الاسم: <strong id="asyad-mc-holder">منتظر محسن عبدالله</strong></div>
+  <div style="margin-top:4px;">
+    رقم الماستر: <strong id="asyad-mc-number" dir="ltr">1304257429</strong>
+    <button type="button" onclick="asyadCopyMaster()" style="margin-right:8px;padding:3px 10px;cursor:pointer;">نسخ الرقم</button>
   </div>
+  <div id="asyad-id-status" style="margin-top:6px;font-weight:600;">أدخل الآيدي للتحقق من التسجيل (16585077).</div>
+  <small id="asyad-mc-status" style="display:block;margin-top:4px;opacity:0.85;">
+    تنبيه: الدفع عبر ماستر كارد فقط مع مطابقة كشف التحويل قبل إرسال الكوينزة.
+  </small>
+</div>
 
-  <script>
-    const ASYAD_MC = {
+<script>
+  (function () {
+    const ASYAD_CFG = {
       holder: 'منتظر محسن عبدالله',
-      number: '1304257429',
+      masterCard: '1304257429',
       verifiedId: '16585077',
-      whatsapp: '9647711002233'
+      whatsapp: '9647711002233',
+      displayPhone: '07711002233'
     };
 
-    const FALLBACK_PACKAGES = Array.from({ length: 19 }, (_, i) => {
-      const step = i + 1;
-      const price = step * 10000;
-      const coins = step === 19 ? '1M كوينزة' : `${step * 52}K كوينزة`;
-      return { coins, price: `${price.toLocaleString('en-US')} د.ع` };
-    });
+    let selectedPkg = { coins: '', price: '' };
 
-    let selectedPackage = FALLBACK_PACKAGES[0];
-
-    function renderPackages(list) {
-      const grid = document.getElementById('packages-grid');
-      if (!grid) return;
-      grid.innerHTML = '';
-
-      list.forEach((pkg, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'pkg-btn' + (idx === 0 ? ' active' : '');
-        btn.innerHTML = `<div class="pkg-coins">${pkg.coins}</div><div class="pkg-price">${pkg.price}</div>`;
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.pkg-btn').forEach(el => el.classList.remove('active'));
-          btn.classList.add('active');
-          selectXenaPackage(pkg.coins, pkg.price);
-        });
-        grid.appendChild(btn);
-      });
-    }
-
-    function selectXenaPackage(coinsLabel, priceText) {
-      selectedPackage = { coins: coinsLabel, price: priceText };
-      syncCheckout();
-    }
-
-    function syncCheckout() {
-      const userId = (document.getElementById('xena-user-id')?.value || '').trim();
-      const verifyEl = document.getElementById('agency-verify-msg');
-      const summaryEl = document.getElementById('mc-summary');
-      const waLink = document.getElementById('wa-order-link');
-
-      if (verifyEl) {
-        if (!userId) {
-          verifyEl.className = 'muted';
-          verifyEl.textContent = 'أدخل الآيدي للتحقق من التسجيل.';
-        } else if (userId === ASYAD_MC.verifiedId) {
-          verifyEl.className = 'verify-ok';
-          verifyEl.textContent = '✓ وكالة الأسياد — حساب موثق (16585077)';
-        } else {
-          verifyEl.className = 'verify-warn';
-          verifyEl.textContent = '⚠ تحذير: هذا الآيدي لا يطابق وكالة الأسياد الموثقة (16585077).';
-        }
-      }
-
-      if (summaryEl) {
-        summaryEl.textContent = `الباقة المختارة: ${selectedPackage.coins} — السعر: ${selectedPackage.price}`;
-      }
-
-      const msg = [
-        'طلب شحن زينا لايف وكالة الاسياد',
-        `الآيدي: ${userId || 'غير محدد'}`,
-        `الباقة: ${selectedPackage.coins} (${selectedPackage.price})`,
-        'طريقة الدفع: ماستر كارد فقط',
-        `اسم المستلم: ${ASYAD_MC.holder}`,
-        `رقم الماستر: ${ASYAD_MC.number}`,
-        'مرفق صورة الكشف المطابق للتحويل.'
-      ].join('\n');
-
-      if (waLink) {
-        waLink.href = `https://wa.me/${ASYAD_MC.whatsapp}?text=${encodeURIComponent(msg)}`;
-      }
-    }
-
-    function copyMasterCard() {
-      const status = document.getElementById('mc-copy-status');
+    window.asyadCopyMaster = function () {
+      const statusEl = document.getElementById('asyad-mc-status');
       if (navigator.clipboard) {
-        navigator.clipboard.writeText(ASYAD_MC.number).then(() => {
-          if (status) {
-            status.textContent = 'تم نسخ رقم الماستر 1304257429. أرسل صورة الكشف المطابق عبر واتساب 07711002233.';
+        navigator.clipboard.writeText(ASYAD_CFG.masterCard).then(() => {
+          if (statusEl) {
+            statusEl.textContent = `تم نسخ رقم الماستر ${ASYAD_CFG.masterCard} — أرسل صورة الكشف إلى ${ASYAD_CFG.displayPhone}.`;
           }
         });
       }
-    }
+    };
 
-    async function initPackages() {
-      renderPackages(FALLBACK_PACKAGES);
-      syncCheckout();
-      try {
-        const res = await fetch('./packages.json', { cache: 'no-store' });
-        if (!res.ok) return;
-        const data = await res.json();
-        if (Array.isArray(data) && data.length) {
-          selectedPackage = data[0];
-          renderPackages(data);
-          syncCheckout();
+    window.selectXenaPackage = function (coins, price) {
+      selectedPkg = { coins: coins || '', price: price || '' };
+      syncAsyadOrder();
+    };
+
+    function detectSelectedPackage() {
+      const active = document.querySelector('.active, [aria-selected="true"], .selected');
+      if (active) {
+        const text = (active.innerText || '').trim().replace(/\s+/g, ' ');
+        if (text && (text.includes('كوينزة') || text.includes('K') || text.includes('M') || text.includes('د.ع'))) {
+          return text;
         }
-      } catch (_) {
-        // يبقى FALLBACK_PACKAGES مفعلاً دون تعطيل الصفحة
       }
+      return [selectedPkg.coins, selectedPkg.price].filter(Boolean).join(' - ') || 'حسب الاختيار';
     }
 
-    initPackages();
-  </script>
-</body>
-</html>
+    function syncAsyadOrder() {
+      const idInput = document.querySelector('#xena-user-id, input[type="number"], input[id*="id" i], input[name*="id" i]');
+      const userId = (idInput && idInput.value ? idInput.value.trim() : '');
+      const statusEl = document.getElementById('asyad-id-status');
+
+      let verifyText = 'أدخل الآيدي للتحقق من التسجيل (16585077).';
+      let verifyCode = 'غير مدخل';
+      if (userId === ASYAD_CFG.verifiedId) {
+        verifyText = '✓ وكالة الأسياد — حساب موثق (16585077)';
+        verifyCode = 'موثق (16585077)';
+      } else if (userId) {
+        verifyText = '⚠ تحذير: هذا الآيدي لا يطابق وكالة الأسياد الموثقة (16585077).';
+        verifyCode = 'غير مطابق لـ 16585077';
+      }
+      if (statusEl) statusEl.textContent = verifyText;
+
+      const pkgText = detectSelectedPackage();
+      const msg = [
+        'طلب شحن زينا لايف وكالة الاسياد',
+        `الآيدي: ${userId || 'غير محدد'} (${verifyCode})`,
+        `الباقة: ${pkgText}`,
+        'طريقة الدفع: ماستر كارد فقط',
+        `الاسم: ${ASYAD_CFG.holder}`,
+        `رقم الماستر: ${ASYAD_CFG.masterCard}`,
+        'مرفق صورة الكشف المطابق للتحويل.'
+      ].join('\n');
+
+      document.querySelectorAll('a[href*="wa.me"], a[href*="whatsapp"]').forEach((a) => {
+        a.href = `https://wa.me/${ASYAD_CFG.whatsapp}?text=${encodeURIComponent(msg)}`;
+      });
+    }
+
+    document.addEventListener('input', syncAsyadOrder);
+    document.addEventListener('click', () => setTimeout(syncAsyadOrder, 60));
+    window.addEventListener('DOMContentLoaded', syncAsyadOrder);
+    syncAsyadOrder();
+  })();
+</script>
