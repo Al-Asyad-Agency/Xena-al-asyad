@@ -16,7 +16,7 @@
       --text: #f4f7ff;
       --muted: #9aa7c7;
       --gold: #f5b942;
-      --gold-glow: rgba(245, 185, 66, 0.25);
+      --gold-glow: rgba(245, 185, 66, 0.22);
       --cyan: #38bdf8;
       --cyan-glow: rgba(56, 189, 248, 0.22);
       --radius: 16px;
@@ -25,8 +25,8 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Cairo', sans-serif;
-      background: radial-gradient(circle at top right, rgba(245,185,66,0.10), transparent 40%),
-                  radial-gradient(circle at bottom left, rgba(56,189,248,0.10), transparent 45%),
+      background: radial-gradient(circle at top right, rgba(56,189,248,0.09), transparent 42%),
+                  radial-gradient(circle at bottom left, rgba(245,185,66,0.06), transparent 45%),
                   var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -48,14 +48,15 @@
     }
     .brand-avatar {
       width: 64px; height: 64px; border-radius: 50%;
-      object-fit: cover; border: 2px solid var(--gold);
-      box-shadow: 0 0 0 3px rgba(245,185,66,0.18);
+      object-fit: cover; border: 1.5px solid rgba(245,185,66,0.65);
+      box-shadow: 0 0 0 2px rgba(56,189,248,0.16);
+      filter: contrast(0.96) brightness(0.95);
       display: block; background: var(--surface-2);
     }
     .brand-check {
       position: absolute; bottom: -2px; left: -2px;
       width: 22px; height: 22px; border-radius: 50%;
-      background: var(--gold); color: #090c14;
+      background: #e5b85c; color: #090c14;
       font-size: 0.78rem; font-weight: 800;
       display: grid; place-items: center;
       border: 2px solid var(--surface);
@@ -160,6 +161,16 @@
     }
     .custom-out { color: var(--gold); font-weight: 800; font-size: 0.95rem; }
     .custom-note { width: 100%; color: var(--muted); font-size: 0.84rem; }
+    .upgrade-hint {
+      width: 100%; margin-top: 4px; padding: 8px 12px; border-radius: 10px;
+      background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35);
+      color: #bae6fd; font-size: 0.85rem; display: none; align-items: center;
+      justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .upgrade-btn {
+      background: var(--cyan); color: #05111a; border: none; border-radius: 8px;
+      padding: 4px 10px; font-family: inherit; font-weight: 800; cursor: pointer;
+    }
 
     .payment-box {
       background: var(--surface-2); border: 1px solid rgba(245,185,66,0.4);
@@ -175,6 +186,17 @@
     .summary-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 20px; position: sticky; top: 18px;
+    }
+    .quick-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px;
+    }
+    .quick-btn {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; padding: 8px 6px; font-family: inherit; font-weight: 800;
+      font-size: 0.82rem; cursor: pointer; transition: 0.2s;
+    }
+    .quick-btn.active {
+      border-color: var(--gold); color: var(--gold); background: rgba(245,185,66,0.12);
     }
     .summary-row {
       display: flex; justify-content: space-between; gap: 10px;
@@ -259,7 +281,9 @@
           </div>
           <div class="id-row">
             <input id="accountIdInput" class="id-input" type="text" inputmode="numeric" placeholder="أدخل آيدي حسابك (أرقام فقط)" />
+            <input id="senderNameInput" class="id-input" type="text" placeholder="اسم المرسل في Xena (اختياري)" />
             <button id="verifyBtn" class="btn btn-cyan" type="button">تحقق</button>
+            <button id="clearIdBtn" class="btn btn-outline" type="button">مسح</button>
           </div>
           <div id="verifyBox" class="verify-box">
             <div>
@@ -287,6 +311,10 @@
               inputmode="numeric"
             />
             <span id="customCoinsOut" class="custom-out"></span>
+            <div id="upgradeHint" class="upgrade-hint">
+              <span id="upgradeText"></span>
+              <button id="upgradeApplyBtn" class="upgrade-btn" type="button">ترقية</button>
+            </div>
             <div class="custom-note">
               محسوب وفق تسعيرة الوكالة المعتمدة (كل 10,000 د.ع = 52K؛ والحد الأقصى 190,000 د.ع = 1M).
             </div>
@@ -331,6 +359,11 @@
 
       <aside class="summary-card">
         <h2 style="font-size:1.1rem;margin-bottom:10px;">ملخص الطلب</h2>
+        <div class="quick-bar" aria-label="اختيار سريع">
+          <button type="button" class="quick-btn" data-pkg-index="0">52K</button>
+          <button type="button" class="quick-btn" data-pkg-index="4">260K</button>
+          <button type="button" class="quick-btn" data-pkg-index="18">1M</button>
+        </div>
         <div class="summary-row"><span>الوكالة</span><strong id="summaryAgency">شحن زينا لايف وكالة الاسياد</strong></div>
         <div class="summary-row"><span>الآيدي</span><strong id="summaryId">غير محدد</strong></div>
         <div class="summary-row"><span>الروم</span><strong>88RR</strong></div>
@@ -360,6 +393,7 @@
       <h3>تم إنشاء طلب الشحن</h3>
       <div id="modalDetails" class="modal-details"></div>
       <div style="display:flex;flex-direction:column;gap:10px;">
+        <button id="copyOneLineBtn" class="btn btn-outline" type="button">نسخ ملخص الطلب بسطر واحد</button>
         <a id="modalWaBtn" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener">إرسال الطلب وإثبات التحويل عبر واتساب</a>
         <button id="closeModalBtn" class="btn btn-outline" type="button">إغلاق</button>
       </div>
@@ -371,6 +405,7 @@
     const ROOM_ID = "88RR";
     const CARD_INFO = "1304257429 - منتظر محسن عبدالله";
     const MAX_CUSTOM_IQD = 190000;
+    const STORAGE_ID_KEY = "xena_asyad_last_id";
     let PHONE_DISPLAY = "07711002233";
     let PHONE_WA = "9647711002233";
     let USD_RATE = 1500;
@@ -400,13 +435,44 @@
     let currency = "IQD";
     let selectedIndex = 0;
     let verifiedId = "";
+    let lastOneLineSummary = "";
+    let suggestedUpgradeIndex = -1;
 
+    const accountIdInput = document.getElementById("accountIdInput");
     const packagesGrid = document.getElementById("packagesGrid");
     const customIqdInput = document.getElementById("customIqd");
     const customCoinsOut = document.getElementById("customCoinsOut");
+    const upgradeHint = document.getElementById("upgradeHint");
+    const upgradeText = document.getElementById("upgradeText");
     const summaryId = document.getElementById("summaryId");
     const summaryPkg = document.getElementById("summaryPkg");
     const summaryPrice = document.getElementById("summaryPrice");
+
+    function saveLastId(val) {
+      try {
+        if (/^\d{6,12}$/.test(val)) localStorage.setItem(STORAGE_ID_KEY, val);
+      } catch (_) {}
+    }
+
+    function clearSavedId() {
+      try {
+        localStorage.removeItem(STORAGE_ID_KEY);
+      } catch (_) {}
+    }
+
+    function restoreSavedId() {
+      try {
+        const saved = (localStorage.getItem(STORAGE_ID_KEY) || "").trim();
+        if (/^\d{6,12}$/.test(saved)) {
+          accountIdInput.value = saved;
+          verifiedId = saved;
+          const box = document.getElementById("verifyBox");
+          box.style.display = "flex";
+          document.getElementById("verifyTitle").textContent = "تم استعادة آخر آيدي محفوظ (" + saved + ")";
+          document.getElementById("verifySub").textContent = "يمكنك تغييره أو الضغط على مسح — الروم: " + ROOM_ID;
+        }
+      } catch (_) {}
+    }
 
     function calcCustomCoins(iqd) {
       const amount = Number(iqd);
@@ -422,20 +488,38 @@
       const customAmount = Number(customIqdInput && customIqdInput.value);
       if (customAmount >= 10000 && customAmount <= MAX_CUSTOM_IQD) {
         const calc = calcCustomCoins(customAmount);
-        return {
-          label: `مخصص (${calc.text})`,
-          iqd: customAmount,
-          isCustom: true
-        };
+        return { label: `مخصص (${calc.text})`, iqd: customAmount, isCustom: true };
       }
       return packages[selectedIndex] || { label: "52K كوينزة", iqd: 10000, isCustom: false };
     }
 
     function formatPrice(iqd) {
-      if (currency === "USD") {
-        return "$" + (iqd / USD_RATE).toFixed(2);
-      }
+      if (currency === "USD") return "$" + (iqd / USD_RATE).toFixed(2);
       return Number(iqd).toLocaleString("en-US") + " د.ع";
+    }
+
+    function syncQuickBar() {
+      const customActive = Number(customIqdInput.value) >= 10000 && Number(customIqdInput.value) <= MAX_CUSTOM_IQD;
+      document.querySelectorAll(".quick-btn").forEach(btn => {
+        const idx = Number(btn.dataset.pkgIndex);
+        btn.classList.toggle("active", !customActive && idx === selectedIndex);
+      });
+    }
+
+    function updateUpgradeHint() {
+      const raw = Number(customIqdInput.value);
+      suggestedUpgradeIndex = -1;
+      if (raw >= 10000 && raw < MAX_CUSTOM_IQD) {
+        const nextIdx = packages.findIndex(p => p.iqd > raw && p.iqd - raw <= 10000);
+        if (nextIdx !== -1) {
+          suggestedUpgradeIndex = nextIdx;
+          const nextPkg = packages[nextIdx];
+          upgradeText.textContent = `أضف ${formatPrice(nextPkg.iqd - raw)} للترقية إلى ${nextPkg.label}`;
+          upgradeHint.style.display = "flex";
+          return;
+        }
+      }
+      upgradeHint.style.display = "none";
     }
 
     function renderPackages() {
@@ -451,32 +535,55 @@
           <div class="pkg-price">${formatPrice(pkg.iqd)}</div>
         `;
         card.addEventListener("click", () => {
-          if (customIqdInput) {
-            customIqdInput.value = "";
-            customCoinsOut.textContent = "";
-          }
+          customIqdInput.value = "";
+          customCoinsOut.textContent = "";
+          upgradeHint.style.display = "none";
           selectedIndex = idx;
           renderPackages();
           updateSummary();
         });
         packagesGrid.appendChild(card);
       });
+      syncQuickBar();
     }
 
     function updateSummary() {
       const active = getActiveSelection();
-      summaryId.textContent = verifiedId || document.getElementById("accountIdInput").value.trim() || "غير محدد";
+      summaryId.textContent = verifiedId || accountIdInput.value.trim() || "غير محدد";
       summaryPkg.textContent = active.label;
       summaryPrice.textContent = formatPrice(active.iqd);
+      syncQuickBar();
     }
+
+    document.querySelectorAll(".quick-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.pkgIndex);
+        if (!packages[idx]) return;
+        customIqdInput.value = "";
+        customCoinsOut.textContent = "";
+        upgradeHint.style.display = "none";
+        selectedIndex = idx;
+        renderPackages();
+        updateSummary();
+      });
+    });
+
+    document.getElementById("upgradeApplyBtn").addEventListener("click", () => {
+      if (suggestedUpgradeIndex === -1) return;
+      customIqdInput.value = "";
+      customCoinsOut.textContent = "";
+      upgradeHint.style.display = "none";
+      selectedIndex = suggestedUpgradeIndex;
+      renderPackages();
+      updateSummary();
+    });
 
     customIqdInput.addEventListener("input", () => {
       const raw = Number(customIqdInput.value);
-      if (raw > MAX_CUSTOM_IQD) {
-        customIqdInput.value = MAX_CUSTOM_IQD;
-      }
+      if (raw > MAX_CUSTOM_IQD) customIqdInput.value = MAX_CUSTOM_IQD;
       const res = calcCustomCoins(customIqdInput.value);
       customCoinsOut.textContent = res.text ? (res.valid ? `المقابل: ${res.text}` : res.text) : "";
+      updateUpgradeHint();
       renderPackages();
       updateSummary();
     });
@@ -486,13 +593,14 @@
         document.querySelectorAll(".currency-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         currency = btn.dataset.currency;
+        updateUpgradeHint();
         renderPackages();
         updateSummary();
       });
     });
 
     document.getElementById("verifyBtn").addEventListener("click", () => {
-      const val = document.getElementById("accountIdInput").value.trim();
+      const val = accountIdInput.value.trim();
       const box = document.getElementById("verifyBox");
       const title = document.getElementById("verifyTitle");
       const sub = document.getElementById("verifySub");
@@ -503,26 +611,41 @@
       }
 
       verifiedId = val;
+      saveLastId(val);
       box.style.display = "flex";
-      title.textContent = "تم تسجيل الآيدي (" + val + ")";
+      title.textContent = "تم تسجيل وحفظ الآيدي (" + val + ")";
       sub.textContent = "تأكد من مطابقة هذا الرقم لحسابك قبل التحويل — الروم: " + ROOM_ID;
       updateSummary();
     });
 
-    document.getElementById("accountIdInput").addEventListener("input", updateSummary);
+    document.getElementById("clearIdBtn").addEventListener("click", () => {
+      accountIdInput.value = "";
+      verifiedId = "";
+      clearSavedId();
+      document.getElementById("verifyBox").style.display = "none";
+      updateSummary();
+    });
+
+    accountIdInput.addEventListener("input", () => {
+      const val = accountIdInput.value.trim();
+      if (val !== verifiedId) verifiedId = "";
+      updateSummary();
+    });
 
     document.querySelectorAll(".faq-q").forEach(btn => {
-      btn.addEventListener("click", () => {
-        btn.parentElement.classList.toggle("open");
-      });
+      btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
     });
 
     document.getElementById("checkoutBtn").addEventListener("click", () => {
-      const idVal = verifiedId || document.getElementById("accountIdInput").value.trim();
+      const idVal = verifiedId || accountIdInput.value.trim();
       if (!/^\d{6,12}$/.test(idVal)) {
         alert("يرجى إدخال معرف الحساب (ID) بالأرقام فقط قبل تأكيد الطلب.");
         return;
       }
+      verifiedId = idVal;
+      saveLastId(idVal);
+
+      const senderName = document.getElementById("senderNameInput").value.trim();
       const customRaw = Number(customIqdInput && customIqdInput.value);
       if (customRaw > MAX_CUSTOM_IQD) {
         alert("الحد الأقصى للمبلغ المخصص هو 190,000 د.ع (1M كوينزة).");
@@ -533,9 +656,12 @@
       const priceText = formatPrice(active.iqd);
       const orderTime = new Date().toLocaleString("ar-IQ", { timeZone: "Asia/Baghdad" });
 
+      lastOneLineSummary = `${orderNo} | ID:${idVal} | روم:${ROOM_ID}${senderName ? ` | المرسل:${senderName}` : ""} | ${active.label} | ${priceText} | ماستر كارد 1304257429`;
+
       document.getElementById("modalDetails").innerHTML = `
         <div><strong>رقم العملية:</strong> ${orderNo}</div>
         <div><strong>الآيدي:</strong> ${idVal}</div>
+        ${senderName ? `<div><strong>اسم المرسل:</strong> ${senderName}</div>` : ""}
         <div><strong>الروم:</strong> ${ROOM_ID}</div>
         <div><strong>الباقة / المبلغ:</strong> ${active.label}</div>
         <div><strong>السعر:</strong> ${priceText}</div>
@@ -548,6 +674,7 @@
         "طلب شحن — " + AGENCY_NAME,
         "رقم العملية: " + orderNo,
         `الآيدي: ${idVal} | الروم: ${ROOM_ID}`,
+        ...(senderName ? ["اسم المرسل: " + senderName] : []),
         "الباقة / المبلغ: " + active.label + " (" + priceText + ")",
         "وقت الطلب: " + orderTime,
         "الدفع: ماستر كارد (" + CARD_INFO + ")",
@@ -556,6 +683,16 @@
 
       document.getElementById("modalWaBtn").href = "https://wa.me/" + PHONE_WA + "?text=" + encodeURIComponent(msg);
       document.getElementById("modalBackdrop").classList.add("show");
+    });
+
+    document.getElementById("copyOneLineBtn").addEventListener("click", async () => {
+      if (!lastOneLineSummary) return;
+      try {
+        await navigator.clipboard.writeText(lastOneLineSummary);
+        alert("تم نسخ ملخص الطلب بسطر واحد.");
+      } catch (_) {
+        alert(lastOneLineSummary);
+      }
     });
 
     document.getElementById("closeModalBtn").addEventListener("click", () => {
@@ -587,6 +724,7 @@
       } catch (_) {}
     }
 
+    restoreSavedId();
     renderPackages();
     updateSummary();
     loadRemotePackages();
