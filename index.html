@@ -216,7 +216,7 @@
     <header>
       <div class="brand">
         <h1 id="brandTitle">شحن زينا لايف وكالة الاسياد</h1>
-        <p>شحن فوري ومباشر لكوينزة Xena Live — الدفع عبر ماستر كارد فقط</p>
+        <p>شحن فوري ومباشر لكوينزة Xena Live — آيدي الروم: <strong id="headerRoomId">88RR</strong> — الدفع عبر ماستر كارد فقط</p>
       </div>
       <div class="currency-toggle" role="group" aria-label="تبديل العملة">
         <button class="currency-btn active" data-currency="IQD">IQD د.ع</button>
@@ -234,6 +234,9 @@
           <div class="id-row">
             <input id="accountIdInput" class="id-input" type="text" inputmode="numeric" placeholder="مثال: 16585077" />
             <button id="verifyBtn" class="btn btn-cyan" type="button">تحقق</button>
+          </div>
+          <div style="margin-top:10px;font-size:0.9rem;color:var(--muted);">
+            آيدي الروم الرسمي: <strong id="roomIdText" dir="ltr">88RR</strong>
           </div>
           <div id="verifyBox" class="verify-box">
             <div>
@@ -269,7 +272,7 @@
             <div id="copyMcStatus" style="margin-top:6px;font-size:0.84rem;color:var(--cyan);"></div>
           </div>
           <div class="security-note">
-            <strong>تنبيه التحقق من التحويل:</strong> لا يتم إرسال الكوينزة اعتماداً على لقطة شاشة فقط؛ يتم التنفيذ بعد مطابقة وصول المبلغ الفعلي، والتوقيت، ورقم العملية في كشف البطاقة إلى الرقم <strong>07711002233</strong>.
+            <strong>تنبيه التحقق من التحويل:</strong> لا يتم إرسال الكوينزة اعتماداً على لقطة شاشة فقط؛ يتم التنفيذ بعد مطابقة وصول المبلغ الفعلي، والتوقيت، ورقم العملية في كشف البطاقة إلى الرقم <strong>07711002233</strong> (الروم: <strong>88RR</strong>).
           </div>
         </section>
 
@@ -288,7 +291,7 @@
           </div>
           <div class="faq-item">
             <button class="faq-q" type="button">ما الذي يجب إرساله على واتساب بعد إتمام الطلب؟ <span>+</span></button>
-            <div class="faq-a">أرسل الرسالة الجاهزة التي تحتوي على رقم العملية والآيدي، وأرفق صورة واضحة لإيصال التحويل إلى الرقم 07711002233.</div>
+            <div class="faq-a">أرسل الرسالة الجاهزة التي تحتوي على رقم العملية والآيدي وآيدي الروم 88RR، وأرفق صورة واضحة لإيصال التحويل إلى الرقم 07711002233.</div>
           </div>
         </section>
       </main>
@@ -296,6 +299,7 @@
       <aside class="summary-card">
         <h2 style="font-size:1.1rem;margin-bottom:10px;">ملخص الطلب</h2>
         <div class="summary-row"><span>الوكالة</span><strong id="summaryAgency">شحن زينا لايف وكالة الاسياد</strong></div>
+        <div class="summary-row"><span>آيدي الروم</span><strong id="summaryRoomId" dir="ltr">88RR</strong></div>
         <div class="summary-row"><span>الآيدي</span><strong id="summaryId">غير محدد</strong></div>
         <div class="summary-row"><span>الباقة</span><strong id="summaryPkg">52K كوينزة</strong></div>
         <div class="summary-row"><span>الدفع</span><strong>ماستر كارد</strong></div>
@@ -307,7 +311,7 @@
     <footer>
       <div>
         <strong id="footerAgency">شحن زينا لايف وكالة الاسياد</strong>
-        <div style="color:var(--muted);font-size:0.9rem;">هاتف الدعم: 07711002233 / +964 771 100 2233</div>
+        <div style="color:var(--muted);font-size:0.9rem;">آيدي الروم: <strong id="footerRoomId" dir="ltr">88RR</strong> — هاتف الدعم: 07711002233 / +964 771 100 2233</div>
       </div>
       <div class="contact-actions">
         <a class="btn btn-outline" href="tel:+9647711002233">اتصال مباشر</a>
@@ -332,6 +336,7 @@
   <script>
     let AGENCY_NAME = "شحن زينا لايف وكالة الاسياد";
     let AGENCY_ID = "16585077";
+    let ROOM_ID = "88RR";
     let PHONE_DISPLAY = "07711002233";
     let PHONE_WA = "9647711002233";
     let USD_RATE = 1500;
@@ -366,8 +371,16 @@
 
     const packagesGrid = document.getElementById("packagesGrid");
     const summaryId = document.getElementById("summaryId");
+    const summaryRoomId = document.getElementById("summaryRoomId");
     const summaryPkg = document.getElementById("summaryPkg");
     const summaryPrice = document.getElementById("summaryPrice");
+
+    function applyRoomId() {
+      document.getElementById("headerRoomId").textContent = ROOM_ID;
+      document.getElementById("roomIdText").textContent = ROOM_ID;
+      document.getElementById("footerRoomId").textContent = ROOM_ID;
+      summaryRoomId.textContent = ROOM_ID;
+    }
 
     function formatPrice(iqd) {
       if (currency === "USD") {
@@ -398,6 +411,7 @@
     function updateSummary() {
       const pkg = packages[selectedIndex] || { label: "52K كوينزة", iqd: 10000 };
       summaryId.textContent = verifiedId || document.getElementById("accountIdInput").value.trim() || "غير محدد";
+      summaryRoomId.textContent = ROOM_ID;
       summaryPkg.textContent = pkg.label;
       summaryPrice.textContent = formatPrice(pkg.iqd);
     }
@@ -430,12 +444,12 @@
       if (val === AGENCY_ID) {
         box.classList.remove("warn");
         title.textContent = "وكالة الأسياد";
-        sub.textContent = "تم التعرف على آيدي الوكالة الموثق (" + val + ").";
+        sub.textContent = "تم التعرف على آيدي الوكالة الموثق (" + val + ") — الروم: " + ROOM_ID + ".";
         badge.style.display = "inline-block";
       } else {
         box.classList.add("warn");
         title.textContent = "تنبيه: الآيدي (" + val + ") لا يطابق وكالة الأسياد";
-        sub.textContent = "الآيدي الموثق هو " + AGENCY_ID + " — تأكد من الرقم قبل التحويل.";
+        sub.textContent = "الآيدي الموثق هو " + AGENCY_ID + " (الروم: " + ROOM_ID + ") — تأكد من الرقم قبل التحويل.";
         badge.style.display = "none";
       }
       updateSummary();
@@ -471,6 +485,7 @@
 
       document.getElementById("modalDetails").innerHTML = `
         <div><strong>رقم العملية:</strong> ${orderNo}</div>
+        <div><strong>آيدي الروم:</strong> ${ROOM_ID}</div>
         <div><strong>الآيدي:</strong> ${idVal} (${idStatus})</div>
         <div><strong>الباقة:</strong> ${pkg.label}</div>
         <div><strong>السعر:</strong> ${priceText}</div>
@@ -481,6 +496,7 @@
       const msg = [
         "مرحباً، طلب جديد من " + AGENCY_NAME,
         "رقم العملية: " + orderNo,
+        "آيدي الروم: " + ROOM_ID,
         "الآيدي: " + idVal + " (" + idStatus + ")",
         "الباقة: " + pkg.label,
         "السعر: " + priceText,
@@ -511,6 +527,7 @@
           document.getElementById("footerAgency").textContent = AGENCY_NAME;
         }
         if (data.agencyId) AGENCY_ID = String(data.agencyId);
+        if (data.roomId) ROOM_ID = String(data.roomId);
         if (data.phoneDisplay) PHONE_DISPLAY = String(data.phoneDisplay);
         if (data.phoneWa) PHONE_WA = String(data.phoneWa);
         if (data.usdRate) USD_RATE = Number(data.usdRate) || 1500;
@@ -522,6 +539,7 @@
           MC_NUMBER = String(data.mcNumber);
           document.getElementById("mcNumberText").textContent = MC_NUMBER;
         }
+        applyRoomId();
         const list = Array.isArray(data) ? data : data.packages;
         if (Array.isArray(list) && list.length) {
           packages.length = 0;
@@ -533,6 +551,7 @@
       } catch (_) {}
     }
 
+    applyRoomId();
     renderPackages();
     updateSummary();
     loadRemotePackages();
