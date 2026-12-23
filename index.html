@@ -22,16 +22,30 @@
       --radius: 16px;
     }
 
+    body.light-mode {
+      --bg: #f3f5fa;
+      --surface: #ffffff;
+      --surface-2: #eef2f8;
+      --border: rgba(15, 23, 42, 0.12);
+      --text: #0f172a;
+      --muted: #475569;
+      --gold: #b47b08;
+      --gold-glow: rgba(180, 123, 8, 0.16);
+      --cyan: #0284c7;
+      --cyan-glow: rgba(2, 132, 199, 0.16);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Cairo', sans-serif;
-      background: radial-gradient(circle at top right, rgba(56,189,248,0.09), transparent 42%),
-                  radial-gradient(circle at bottom left, rgba(245,185,66,0.06), transparent 45%),
+      background: radial-gradient(circle at top right, var(--cyan-glow), transparent 42%),
+                  radial-gradient(circle at bottom left, var(--gold-glow), transparent 45%),
                   var(--bg);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.7;
       padding-bottom: 96px;
+      transition: background 0.2s, color 0.2s;
     }
 
     .container { max-width: 920px; margin: 0 auto; padding: 20px 16px; }
@@ -40,7 +54,7 @@
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 16px; background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 18px 22px; margin-bottom: 22px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.18);
     }
     .brand { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 240px; }
     .brand-avatar-wrap {
@@ -64,6 +78,8 @@
     .brand h1 { font-size: 1.45rem; font-weight: 800; color: var(--gold); }
     .brand p { font-size: 0.9rem; color: var(--muted); }
 
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
     .currency-toggle {
       display: flex; background: var(--surface-2); border: 1px solid var(--border);
       border-radius: 12px; padding: 4px; gap: 4px;
@@ -74,9 +90,17 @@
       border-radius: 9px; cursor: pointer; transition: 0.2s;
     }
     .currency-btn.active {
-      background: linear-gradient(135deg, var(--gold), #e09f1f);
+      background: linear-gradient(135deg, #f5b942, #e09f1f);
       color: #0b0e17; box-shadow: 0 4px 16px var(--gold-glow);
     }
+
+    .theme-btn {
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 12px;
+      font-family: inherit; font-weight: 700; padding: 10px 14px;
+      cursor: pointer; transition: 0.2s;
+    }
+    .theme-btn:hover { border-color: var(--cyan); }
 
     .step-card {
       background: var(--surface); border: 1px solid var(--border);
@@ -85,7 +109,7 @@
     .step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
     .step-num {
       width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--gold), #d98a1c);
+      background: linear-gradient(135deg, #f5b942, #d98a1c);
       color: #090c14; font-weight: 800; display: grid; place-items: center;
       flex-shrink: 0;
     }
@@ -116,11 +140,11 @@
       text-decoration: none;
     }
     .btn-cyan {
-      background: linear-gradient(135deg, var(--cyan), #0284c7);
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
       color: #05111a; box-shadow: 0 6px 20px var(--cyan-glow);
     }
     .btn-gold {
-      background: linear-gradient(135deg, var(--gold), #e09f1f);
+      background: linear-gradient(135deg, #f5b942, #e09f1f);
       color: #090c14; box-shadow: 0 6px 22px var(--gold-glow); width: 100%;
     }
     .btn-whatsapp { background: #16a34a; color: #fff; width: 100%; }
@@ -131,7 +155,7 @@
 
     .verify-box {
       margin-top: 12px; padding: 12px 14px; border-radius: 12px;
-      background: rgba(34, 197, 94, 0.10); border: 1px solid rgba(34, 197, 94, 0.35);
+      background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.35);
       display: none; align-items: center; justify-content: space-between; gap: 10px;
       flex-wrap: wrap;
     }
@@ -147,12 +171,12 @@
     .pkg-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
     .pkg-card.active {
       border-color: var(--gold);
-      background: linear-gradient(180deg, rgba(245,185,66,0.16), var(--surface-2));
-      box-shadow: 0 0 0 2px rgba(245,185,66,0.35);
+      background: linear-gradient(180deg, var(--gold-glow), var(--surface-2));
+      box-shadow: 0 0 0 2px var(--gold-glow);
     }
     .pkg-badge {
       position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
-      background: var(--gold); color: #090c14; font-size: 0.72rem; font-weight: 800;
+      background: #f5b942; color: #090c14; font-size: 0.72rem; font-weight: 800;
       padding: 2px 9px; border-radius: 999px; white-space: nowrap;
     }
     .pkg-coins { font-size: 1.12rem; font-weight: 800; color: var(--text); margin-top: 4px; }
@@ -167,24 +191,24 @@
     .custom-note { width: 100%; color: var(--muted); font-size: 0.84rem; }
     .upgrade-hint {
       width: 100%; margin-top: 4px; padding: 8px 12px; border-radius: 10px;
-      background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35);
-      color: #bae6fd; font-size: 0.85rem; display: none; align-items: center;
+      background: var(--cyan-glow); border: 1px solid var(--cyan);
+      color: var(--text); font-size: 0.85rem; display: none; align-items: center;
       justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
     .upgrade-btn {
-      background: var(--cyan); color: #05111a; border: none; border-radius: 8px;
+      background: #38bdf8; color: #05111a; border: none; border-radius: 8px;
       padding: 4px 10px; font-family: inherit; font-weight: 800; cursor: pointer;
     }
 
     .payment-box {
-      background: var(--surface-2); border: 1px solid rgba(245,185,66,0.4);
+      background: var(--surface-2); border: 1px solid var(--gold);
       border-radius: 14px; padding: 16px;
     }
     .payment-title { font-weight: 800; color: var(--gold); margin-bottom: 6px; }
     .security-note {
-      margin-top: 12px; background: rgba(56,189,248,0.09);
-      border: 1px solid rgba(56,189,248,0.3); border-radius: 12px;
-      padding: 12px 14px; font-size: 0.88rem; color: #dbeafe;
+      margin-top: 12px; background: var(--cyan-glow);
+      border: 1px solid var(--cyan); border-radius: 12px;
+      padding: 12px 14px; font-size: 0.88rem; color: var(--text);
     }
 
     .faq-item {
@@ -248,9 +272,12 @@
           <p>شحن فوري ومباشر لكوينزة Xena Live — الدفع عبر ماستر كارد فقط</p>
         </div>
       </div>
-      <div class="currency-toggle" role="group" aria-label="تبديل العملة">
-        <button class="currency-btn active" data-currency="IQD">IQD د.ع</button>
-        <button class="currency-btn" data-currency="USD">USD $</button>
+      <div class="header-controls">
+        <button id="themeToggleBtn" class="theme-btn" type="button" aria-label="تبديل الوضع الليلي والعادي">وضع عادي</button>
+        <div class="currency-toggle" role="group" aria-label="تبديل العملة">
+          <button class="currency-btn active" data-currency="IQD">IQD د.ع</button>
+          <button class="currency-btn" data-currency="USD">USD $</button>
+        </div>
       </div>
     </header>
 
@@ -377,6 +404,7 @@
     const CARD_INFO = "1304257429 - منتظر محسن عبدالله";
     const MAX_CUSTOM_IQD = 190000;
     const STORAGE_ID_KEY = "xena_asyad_last_id";
+    const STORAGE_THEME_KEY = "xena_asyad_theme";
     let PHONE_DISPLAY = "07711002233";
     let PHONE_WA = "9647711002233";
     let USD_RATE = 1500;
@@ -410,6 +438,7 @@
     let lastOneLineSummary = "";
     let suggestedUpgradeIndex = -1;
 
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
     const accountIdInput = document.getElementById("accountIdInput");
     const lastIdBar = document.getElementById("lastIdBar");
     const lastIdValue = document.getElementById("lastIdValue");
@@ -418,6 +447,27 @@
     const customCoinsOut = document.getElementById("customCoinsOut");
     const upgradeHint = document.getElementById("upgradeHint");
     const upgradeText = document.getElementById("upgradeText");
+
+    function applyTheme(mode) {
+      const isLight = mode === "light";
+      document.body.classList.toggle("light-mode", isLight);
+      themeToggleBtn.textContent = isLight ? "وضع ليلي" : "وضع عادي";
+      try { localStorage.setItem(STORAGE_THEME_KEY, isLight ? "light" : "dark"); } catch (_) {}
+    }
+
+    function initTheme() {
+      try {
+        const saved = localStorage.getItem(STORAGE_THEME_KEY);
+        applyTheme(saved === "light" ? "light" : "dark");
+      } catch (_) {
+        applyTheme("dark");
+      }
+    }
+
+    themeToggleBtn.addEventListener("click", () => {
+      const isLight = document.body.classList.contains("light-mode");
+      applyTheme(isLight ? "dark" : "light");
+    });
 
     function renderLastIdBar() {
       if (/^\d{6,12}$/.test(savedLastId)) {
@@ -668,6 +718,7 @@
       } catch (_) {}
     }
 
+    initTheme();
     loadSavedIdHint();
     renderPackages();
     loadRemotePackages();
