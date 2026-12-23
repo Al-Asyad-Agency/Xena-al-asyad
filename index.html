@@ -251,13 +251,14 @@
               id="customIqd"
               class="id-input"
               min="10000"
+              max="190000"
               step="1000"
-              placeholder="مبلغ آخر بالدينار (مثال: 25000)"
+              placeholder="مبلغ آخر بالدينار (حتى 190,000)"
               inputmode="numeric"
             />
             <span id="customCoinsOut" class="custom-out"></span>
             <div class="custom-note">
-              محسوب وفق تسعيرة الوكالة المعتمدة (كل 10,000 د.ع = 52K، و190,000 د.ع = 1M).
+              محسوب وفق تسعيرة الوكالة المعتمدة (كل 10,000 د.ع = 52K؛ والحد الأقصى 190,000 د.ع = 1M).
             </div>
           </div>
         </section>
@@ -339,6 +340,7 @@
     let AGENCY_NAME = "شحن زينا لايف وكالة الاسياد";
     const ROOM_ID = "88RR";
     const CARD_INFO = "1304257429 - منتظر محسن عبدالله";
+    const MAX_CUSTOM_IQD = 190000;
     let PHONE_DISPLAY = "07711002233";
     let PHONE_WA = "9647711002233";
     let USD_RATE = 1500;
@@ -378,17 +380,20 @@
 
     function calcCustomCoins(iqd) {
       const amount = Number(iqd);
-      if (!Number.isFinite(amount) || amount < 10000) return "";
-      if (amount === 190000) return "1M كوينزة";
-      return Math.round((amount / 10000) * 52) + "K كوينزة";
+      if (!Number.isFinite(amount) || amount < 10000) return { valid: false, text: "" };
+      if (amount > MAX_CUSTOM_IQD) {
+        return { valid: false, text: "الحد الأقصى 190,000 د.ع (1M كوينزة)" };
+      }
+      if (amount === MAX_CUSTOM_IQD) return { valid: true, text: "1M كوينزة" };
+      return { valid: true, text: Math.round((amount / 10000) * 52) + "K كوينزة" };
     }
 
     function getActiveSelection() {
       const customAmount = Number(customIqdInput && customIqdInput.value);
-      if (customAmount >= 10000) {
-        const coins = calcCustomCoins(customAmount);
+      if (customAmount >= 10000 && customAmount <= MAX_CUSTOM_IQD) {
+        const calc = calcCustomCoins(customAmount);
         return {
-          label: `مخصص (${coins})`,
+          label: `مخصص (${calc.text})`,
           iqd: customAmount,
           isCustom: true
         };
@@ -404,7 +409,8 @@
     }
 
     function renderPackages() {
-      const customActive = Number(customIqdInput && customIqdInput.value) >= 10000;
+      const customAmount = Number(customIqdInput && customIqdInput.value);
+      const customActive = customAmount >= 10000 && customAmount <= MAX_CUSTOM_IQD;
       packagesGrid.innerHTML = "";
       packages.forEach((pkg, idx) => {
         const card = document.createElement("div");
@@ -435,8 +441,12 @@
     }
 
     customIqdInput.addEventListener("input", () => {
-      const coins = calcCustomCoins(customIqdInput.value);
-      customCoinsOut.textContent = coins ? `المقابل: ${coins}` : "";
+      const raw = Number(customIqdInput.value);
+      if (raw > MAX_CUSTOM_IQD) {
+        customIqdInput.value = MAX_CUSTOM_IQD;
+      }
+      const res = calcCustomCoins(customIqdInput.value);
+      customCoinsOut.textContent = res.text ? (res.valid ? `المقابل: ${res.text}` : res.text) : "";
       renderPackages();
       updateSummary();
     });
@@ -481,6 +491,11 @@
       const idVal = verifiedId || document.getElementById("accountIdInput").value.trim();
       if (!/^\d{6,12}$/.test(idVal)) {
         alert("يرجى إدخال معرف الحساب (ID) بالأرقام فقط قبل تأكيد الطلب.");
+        return;
+      }
+      const customRaw = Number(customIqdInput && customIqdInput.value);
+      if (customRaw > MAX_CUSTOM_IQD) {
+        alert("الحد الأقصى للمبلغ المخصص هو 190,000 د.ع (1M كوينزة).");
         return;
       }
       const active = getActiveSelection();
